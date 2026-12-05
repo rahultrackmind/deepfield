@@ -1,0 +1,27 @@
+<header class="top" [class.slim]="immersive()">
+  <a routerLink="/" class="brand" aria-label="Deepfield home">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="4" />
+      <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-20 12 12)" />
+    </svg>
+    Deepfield
+  </a>
+  <nav class="wide" aria-label="Main">
+    @for (n of nav; track n.path) {
+    <a [routerLink]="n.path" routerLinkActive="on">{{ n.short }}</a>
+    }
+  </nav>
+</header>
+<main [class.immersive]="immersive()">
+  <router-outlet />
+</main>
+@if (!immersive()) {
+<nav class="tabs" aria-label="Main">
+  @for (n of nav; track n.path) {
+  <a [routerLink]="n.path" routerLinkActive="on">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="n.icon" /></svg>
+    <span>{{ n.short }}</span>
+  </a>
+  }
+</nav>
+}

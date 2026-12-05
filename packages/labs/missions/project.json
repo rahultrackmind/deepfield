@@ -1,0 +1,10 @@
+{
+  "name": "missions",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/labs/missions/src",
+  "prefix": "df",
+  "projectType": "library",
+  "tags": ["type:feature"],
+  "// targets": "to see all targets run: nx show project missions --web",
+  "targets": {}
+}

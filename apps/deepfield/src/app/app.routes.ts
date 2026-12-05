@@ -1,0 +1,44 @@
+import { Route } from '@angular/router';
+
+export const appRoutes: Route[] = [
+  {
+    path: '',
+    loadComponent: () => import('./home').then((m) => m.Home),
+    title: 'Deepfield · Space science lab',
+  },
+  {
+    path: 'explore',
+    loadComponent: () => import('@deepfield/explorer').then((m) => m.Explorer),
+    title: 'Explore the Universe · Deepfield',
+  },
+  {
+    path: 'gravity',
+    loadComponent: () => import('@deepfield/gravity').then((m) => m.GravityLab),
+    title: 'Gravity lab · Deepfield',
+  },
+  {
+    path: 'dark-matter',
+    loadComponent: () =>
+      import('@deepfield/dark-matter').then((m) => m.DarkMatterLab),
+    title: 'Dark matter lab · Deepfield',
+  },
+  {
+    path: 'antimatter',
+    loadComponent: () =>
+      import('@deepfield/antimatter').then((m) => m.AntimatterLab),
+    title: 'Antimatter lab · Deepfield',
+  },
+  {
+    path: 'missions',
+    loadComponent: () =>
+      import('@deepfield/missions').then((m) => m.MissionsLab),
+    title: 'Missions · Deepfield',
+  },
+  {
+    path: 'missions/:id',
+    loadComponent: () =>
+      import('@deepfield/missions').then((m) => m.MissionsLab),
+    title: 'Missions · Deepfield',
+  },
+  { path: '**', redirectTo: '' },
+];

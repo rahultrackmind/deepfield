@@ -1,0 +1,28 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "bundler",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "es2022",
+    "module": "esnext",
+    "lib": ["es2022", "dom"],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "paths": {
+      "@deepfield/physics": ["./packages/physics/src/index.ts"],
+      "@deepfield/data": ["./packages/data/src/index.ts"],
+      "@deepfield/ui": ["./packages/ui/src/index.ts"],
+      "@deepfield/explorer": ["./packages/explorer/src/index.ts"],
+      "@deepfield/gravity": ["./packages/labs/gravity/src/index.ts"],
+      "@deepfield/dark-matter": ["./packages/labs/dark-matter/src/index.ts"],
+      "@deepfield/antimatter": ["./packages/labs/antimatter/src/index.ts"],
+      "@deepfield/missions": ["./packages/labs/missions/src/index.ts"]
+    }
+  },
+  "exclude": ["node_modules", "tmp"]
+}
