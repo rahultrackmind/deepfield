@@ -68,7 +68,7 @@ PHOTOS = {
     "jupiter": {"id": "PIA04866", "q": ["Jupiter Juno global", "Jupiter Hubble Space Telescope", "Jupiter Cassini"], "must": ["jupiter"], "not": ["launch", "spacecraft", "comet"]},
     "saturn": {"q": "Saturn Cassini global mosaic", "must": ["saturn"], "not": ["rocket", "launch", "v "]},
     "uranus": {"q": "Uranus Voyager 2", "must": ["uranus"]},
-    "neptune": {"id": "PIA01492", "q": ["Neptune Voyager 2 full disk", "Neptune Voyager", "Neptune Great Dark Spot"], "must": ["neptune"], "not": ["false color", "haze"]},
+    "neptune": {"id": "PIA01492", "title": "Neptune from Voyager 2", "q": ["Neptune Voyager 2 full disk", "Neptune Voyager", "Neptune Great Dark Spot"], "must": ["neptune"], "not": ["false color", "haze"]},
     "pluto": {"id": "PIA19857", "q": "Pluto New Horizons enhanced color", "must": ["pluto"]},
 }
 
@@ -156,7 +156,7 @@ def photos(credits: dict) -> None:
             im.thumbnail((1280, 1280))
             im.save(d / f"{body}.jpg", quality=84, progressive=True)
             credits["photos"][body] = {
-                "title": meta.get("title", ""),
+                "title": spec.get("title") or meta.get("title", ""),  # some NASA titles are only the id
                 "nasa_id": nasa_id,
                 "center": meta.get("center", ""),
                 "date": (meta.get("date_created") or "")[:10],
