@@ -1,16 +1,186 @@
 {
   "models": {
-    "iss": { "title": "International Space Station (ISS) (B)", "credit": "NASA", "source": "https://github.com/nasa/NASA-3D-Resources" },
-    "hubble": { "title": "Hubble Space Telescope (A)", "credit": "NASA", "source": "https://github.com/nasa/NASA-3D-Resources" },
-    "jwst": { "title": "James Webb Space Telescope (A)", "credit": "NASA", "source": "https://github.com/nasa/NASA-3D-Resources" },
-    "voyager": { "title": "Voyager Probe (A)", "credit": "NASA", "source": "https://github.com/nasa/NASA-3D-Resources" },
-    "apollo-lm": { "title": "Apollo Lunar Module", "credit": "NASA", "source": "https://github.com/nasa/NASA-3D-Resources" },
-    "perseverance": { "title": "Mars 2020 Perseverance Rover", "credit": "NASA/JPL-Caltech", "source": "https://github.com/nasa/NASA-3D-Resources" }
+    "iss": {
+      "title": "International Space Station (ISS) (B)",
+      "credit": "NASA",
+      "source": "https://github.com/nasa/NASA-3D-Resources"
+    },
+    "hubble": {
+      "title": "Hubble Space Telescope (A)",
+      "credit": "NASA",
+      "source": "https://github.com/nasa/NASA-3D-Resources"
+    },
+    "jwst": {
+      "title": "James Webb Space Telescope (A)",
+      "credit": "NASA",
+      "source": "https://github.com/nasa/NASA-3D-Resources"
+    },
+    "voyager": {
+      "title": "Voyager Probe (A)",
+      "credit": "NASA",
+      "source": "https://github.com/nasa/NASA-3D-Resources"
+    },
+    "apollo-lm": {
+      "title": "Apollo Lunar Module",
+      "credit": "NASA",
+      "source": "https://github.com/nasa/NASA-3D-Resources"
+    },
+    "perseverance": {
+      "title": "Mars 2020 Perseverance Rover",
+      "credit": "NASA/JPL-Caltech",
+      "source": "https://github.com/nasa/NASA-3D-Resources"
+    }
   },
   "moonTextures": {
     "credit": "NASA (nasa/NASA-3D-Resources, Images and Textures): maps of Phobos, Deimos, the Galilean moons, Saturn's and Uranus's major moons, Triton, Pluto and Charon",
     "source": "https://github.com/nasa/NASA-3D-Resources"
   },
-  "textures": {},
-  "photos": {}
+  "textures": {
+    "sun": {
+      "source": "https://www.solarsystemscope.com/textures/download/8k_sun.jpg",
+      "credit": "Solar System Scope, based on NASA mission data",
+      "license": "CC BY 4.0"
+    },
+    "mercury": {
+      "source": "https://www.solarsystemscope.com/textures/download/8k_mercury.jpg",
+      "credit": "Solar System Scope, based on NASA mission data",
+      "license": "CC BY 4.0"
+    },
+    "venus-surface": {
+      "source": "https://www.solarsystemscope.com/textures/download/8k_venus_surface.jpg",
+      "credit": "Solar System Scope, based on NASA mission data",
+      "license": "CC BY 4.0"
+    },
+    "venus-atmosphere": {
+      "source": "https://www.solarsystemscope.com/textures/download/2k_venus_atmosphere.jpg",
+      "credit": "Solar System Scope, based on NASA mission data",
+      "license": "CC BY 4.0"
+    },
+    "earth-day": {
+      "source": "https://www.solarsystemscope.com/textures/download/8k_earth_daymap.jpg",
+      "credit": "Solar System Scope, based on NASA mission data",
+      "license": "CC BY 4.0"
+    },
+    "earth-night": {
+      "source": "https://www.solarsystemscope.com/textures/download/8k_earth_nightmap.jpg",
+      "credit": "Solar System Scope, based on NASA mission data",
+      "license": "CC BY 4.0"
+    },
+    "earth-clouds": {
+      "source": "https://www.solarsystemscope.com/textures/download/8k_earth_clouds.jpg",
+      "credit": "Solar System Scope, based on NASA mission data",
+      "license": "CC BY 4.0"
+    },
+    "earth-specular": {
+      "source": "https://www.solarsystemscope.com/textures/download/8k_earth_specular_map.tif",
+      "credit": "Solar System Scope, based on NASA mission data",
+      "license": "CC BY 4.0"
+    },
+    "moon": {
+      "source": "https://www.solarsystemscope.com/textures/download/8k_moon.jpg",
+      "credit": "Solar System Scope, based on NASA mission data",
+      "license": "CC BY 4.0"
+    },
+    "mars": {
+      "source": "https://www.solarsystemscope.com/textures/download/8k_mars.jpg",
+      "credit": "Solar System Scope, based on NASA mission data",
+      "license": "CC BY 4.0"
+    },
+    "jupiter": {
+      "source": "https://www.solarsystemscope.com/textures/download/8k_jupiter.jpg",
+      "credit": "Solar System Scope, based on NASA mission data",
+      "license": "CC BY 4.0"
+    },
+    "saturn": {
+      "source": "https://www.solarsystemscope.com/textures/download/8k_saturn.jpg",
+      "credit": "Solar System Scope, based on NASA mission data",
+      "license": "CC BY 4.0"
+    },
+    "saturn-ring": {
+      "source": "https://www.solarsystemscope.com/textures/download/8k_saturn_ring_alpha.png",
+      "credit": "Solar System Scope, based on NASA mission data",
+      "license": "CC BY 4.0"
+    },
+    "uranus": {
+      "source": "https://www.solarsystemscope.com/textures/download/2k_uranus.jpg",
+      "credit": "Solar System Scope, based on NASA mission data",
+      "license": "CC BY 4.0"
+    },
+    "neptune": {
+      "source": "https://www.solarsystemscope.com/textures/download/2k_neptune.jpg",
+      "credit": "Solar System Scope, based on NASA mission data",
+      "license": "CC BY 4.0"
+    },
+    "milky-way": {
+      "source": "https://www.solarsystemscope.com/textures/download/8k_stars_milky_way.jpg",
+      "credit": "Solar System Scope, based on NASA mission data",
+      "license": "CC BY 4.0"
+    }
+  },
+  "photos": {
+    "mercury": {
+      "title": "NASA News Conference on Mercury's Polar Regions",
+      "nasa_id": "GSFC_20171208_Archive_e001632",
+      "center": "GSFC",
+      "date": "2017-12-08",
+      "credit": "NASA",
+      "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001632"
+    },
+    "venus": {
+      "title": "Venus from Mariner 10",
+      "nasa_id": "PIA23791",
+      "center": "JPL",
+      "date": "2020-06-08",
+      "credit": "NASA/JPL-Caltech",
+      "page": "https://images.nasa.gov/details/PIA23791"
+    },
+    "earth": {
+      "title": "View of the Earth seen by the Apollo 17 crew traveling toward the moon",
+      "nasa_id": "as17-148-22727",
+      "center": "JSC",
+      "date": "1972-12-07",
+      "credit": "NASA",
+      "page": "https://images.nasa.gov/details/as17-148-22727"
+    },
+    "moon": {
+      "title": "\"Pink\" Full Moon and Partial Lunar Eclipse on April 25, 2013",
+      "nasa_id": "GSFC_20171208_Archive_e001515",
+      "center": "GSFC",
+      "date": "2017-12-08",
+      "credit": "NASA",
+      "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001515"
+    },
+    "saturn": {
+      "title": "The Greatest Saturn Portrait ...Yet",
+      "nasa_id": "PIA06193",
+      "center": "JPL",
+      "date": "2005-02-24",
+      "credit": "NASA/JPL/Space Science Institute",
+      "page": "https://images.nasa.gov/details/PIA06193"
+    },
+    "uranus": {
+      "title": "Uranus as seen by NASA Voyager 2",
+      "nasa_id": "PIA18182",
+      "center": "JPL",
+      "date": "1986-12-18",
+      "credit": "NASA/JPL-Caltech",
+      "page": "https://images.nasa.gov/details/PIA18182"
+    },
+    "neptune": {
+      "title": "Neptune False Color Image of Haze",
+      "nasa_id": "PIA00057",
+      "center": "JPL",
+      "date": "1996-01-29",
+      "credit": "NASA/JPL",
+      "page": "https://images.nasa.gov/details/PIA00057"
+    },
+    "pluto": {
+      "title": "Pluto in Extended Color",
+      "nasa_id": "PIA19956",
+      "center": "JPL",
+      "date": "2015-09-24",
+      "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute",
+      "page": "https://images.nasa.gov/details/PIA19956"
+    }
+  }
 }
