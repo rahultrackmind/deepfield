@@ -181,6 +181,22 @@
       "date": "2015-09-24",
       "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute",
       "page": "https://images.nasa.gov/details/PIA19956"
+    },
+    "mars": {
+      "title": "Composite image of the planet Mars taken by Hubble Space Telescope (HST)",
+      "nasa_id": "S91-32389",
+      "center": "JSC",
+      "date": "1991-03-29",
+      "credit": "NASA",
+      "page": "https://images.nasa.gov/details/S91-32389"
+    },
+    "jupiter": {
+      "title": "Jupiter Eruptions",
+      "nasa_id": "PIA10224",
+      "center": "JPL",
+      "date": "2008-01-25",
+      "credit": "NASA/ESA",
+      "page": "https://images.nasa.gov/details/PIA10224"
     }
   }
 }
