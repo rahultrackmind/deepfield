@@ -53,22 +53,23 @@ TEXTURES = {
     "milky-way": ("8k_stars_milky_way.jpg", [4096, 2048], "RGB"),
 }
 
-# Photos for the explorer's wiki panel. A pinned NASA id wins; otherwise the first
+# Photos for the explorer's wiki panel: whole-disk views. A pinned NASA id wins (checked by eye:
+# search results often pick close-ups or projections); otherwise the first
 # search result whose title contains every `must` word and none of the `not` words.
 # "local": photo committed by hand (credit recorded in credits.json), never re-fetched.
 NOT_ALWAYS = ["conference", "briefing", "artist", "illustration", "concept", "logo", "poster", "animation", "infographic", "model", "mission patch"]
 PHOTOS = {
     "sun": {"q": ["Solar Dynamics Observatory sun full disk", "SDO sun", "sun ultraviolet SDO"], "must": ["sun"], "not": ["eclipse", "sunset", "sunrise", "earth", "astronaut", "station"]},
-    "mercury": {"q": ["MESSENGER Mercury global color mosaic", "Mercury MESSENGER", "Mercury enhanced color"], "must": ["mercury"], "not": ["transit", "launch", "rocket", "team"]},
-    "venus": {"q": "Venus Mariner 10 global", "must": ["venus"], "not": ["transit"]},
+    "mercury": {"id": "GSFC_20171208_Archive_e001545", "q": ["MESSENGER Mercury global color mosaic", "Mercury MESSENGER", "Mercury enhanced color"], "must": ["mercury"], "not": ["transit", "launch", "rocket", "team"]},
+    "venus": {"id": "PIA00072", "q": "Venus Mariner 10 global", "must": ["venus"], "not": ["transit"]},
     "earth": {"id": "as17-148-22727", "q": "Blue Marble Apollo 17", "must": ["earth"]},
     "moon": {"local": True},
     "mars": {"q": ["Mars Hubble Space Telescope", "Mars Viking global mosaic"], "must": ["mars"], "not": ["rover", "helicopter", "perseverance", "curiosity", "launch", "sample"]},
-    "jupiter": {"q": ["Jupiter Juno global", "Jupiter Hubble Space Telescope", "Jupiter Cassini"], "must": ["jupiter"], "not": ["launch", "spacecraft", "comet"]},
+    "jupiter": {"id": "PIA04866", "q": ["Jupiter Juno global", "Jupiter Hubble Space Telescope", "Jupiter Cassini"], "must": ["jupiter"], "not": ["launch", "spacecraft", "comet"]},
     "saturn": {"q": "Saturn Cassini global mosaic", "must": ["saturn"], "not": ["rocket", "launch", "v "]},
     "uranus": {"q": "Uranus Voyager 2", "must": ["uranus"]},
-    "neptune": {"q": ["Neptune Voyager 2 full disk", "Neptune Voyager", "Neptune Great Dark Spot"], "must": ["neptune"], "not": ["false color", "haze"]},
-    "pluto": {"q": "Pluto New Horizons enhanced color", "must": ["pluto"]},
+    "neptune": {"id": "PIA01492", "q": ["Neptune Voyager 2 full disk", "Neptune Voyager", "Neptune Great Dark Spot"], "must": ["neptune"], "not": ["false color", "haze"]},
+    "pluto": {"id": "PIA19857", "q": "Pluto New Horizons enhanced color", "must": ["pluto"]},
 }
 
 
