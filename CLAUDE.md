@@ -10,6 +10,7 @@ change a parameter and see what the physics does. Owner: Rahul (frontend enginee
 - `npm run check` — lint + unit tests + production build for every project (run before finishing any task)
 - `npx nx test physics` — physics unit tests (fast; run after touching any formula)
 - `npx nx graph` — see how the projects depend on each other
+- `npm run build:pages` — build for GitHub Pages (base href `/deepfield/`); `.github/workflows/deploy-pages.yml` runs it on every push to `master` and deploys
 - `npm run build:artifact` — build for the claude.ai artifact (hash routing, base href `./`; swaps `router-location.ts` for `router-location.hash.ts`)
 - After changing dependencies, commit `package-lock.json` too: CI runs `npm ci`, which fails if the lock file is out of sync
 

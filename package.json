@@ -8,7 +8,8 @@
     "test": "nx run-many -t test",
     "lint": "nx run-many -t lint",
     "check": "nx run-many -t lint test build",
-    "build:artifact": "nx build deepfield --configuration=artifact"
+    "build:artifact": "nx build deepfield --configuration=artifact",
+    "build:pages": "nx build deepfield --configuration=pages"
   },
   "private": true,
   "dependencies": {

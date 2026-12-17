@@ -1,0 +1,49 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; a newer push replaces a queued one but never cancels a live deploy.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Don't deploy code that fails its tests.
+      - run: npx nx run-many -t test
+      - run: npm run build:pages
+      # GitHub Pages has no server-side routing: serve the app for unknown paths
+      # (e.g. /deepfield/missions/apollo-11) by copying index.html to 404.html.
+      - name: Add SPA fallback
+        run: |
+          cp dist/apps/deepfield/browser/index.html dist/apps/deepfield/browser/404.html
+          touch dist/apps/deepfield/browser/.nojekyll
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist/apps/deepfield/browser
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
