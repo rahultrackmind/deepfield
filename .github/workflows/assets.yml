@@ -1,0 +1,42 @@
+name: Fetch imagery
+
+# Downloads surface maps (Solar System Scope, CC BY 4.0, from NASA data) and
+# NASA photos into apps/deepfield/public/assets and commits them.
+# Runs when the fetch script changes, or by hand from the Actions tab.
+on:
+  push:
+    branches: [master]
+    paths: ['tools/assets/**']
+  workflow_dispatch:
+    inputs:
+      what:
+        description: 'textures, photos, or both (blank)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: assets
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - run: python3 tools/assets/fetch_assets.py ${{ github.event.inputs.what }}
+      - name: Commit new imagery
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apps/deepfield/public/assets
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Update explorer imagery (tools/assets/fetch_assets.py)"
+          git pull --rebase origin master
+          git push origin HEAD:master

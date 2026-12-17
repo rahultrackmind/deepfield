@@ -1,0 +1,16 @@
+{
+  "models": {
+    "iss": { "title": "International Space Station (ISS) (B)", "credit": "NASA", "source": "https://github.com/nasa/NASA-3D-Resources" },
+    "hubble": { "title": "Hubble Space Telescope (A)", "credit": "NASA", "source": "https://github.com/nasa/NASA-3D-Resources" },
+    "jwst": { "title": "James Webb Space Telescope (A)", "credit": "NASA", "source": "https://github.com/nasa/NASA-3D-Resources" },
+    "voyager": { "title": "Voyager Probe (A)", "credit": "NASA", "source": "https://github.com/nasa/NASA-3D-Resources" },
+    "apollo-lm": { "title": "Apollo Lunar Module", "credit": "NASA", "source": "https://github.com/nasa/NASA-3D-Resources" },
+    "perseverance": { "title": "Mars 2020 Perseverance Rover", "credit": "NASA/JPL-Caltech", "source": "https://github.com/nasa/NASA-3D-Resources" }
+  },
+  "moonTextures": {
+    "credit": "NASA (nasa/NASA-3D-Resources, Images and Textures): maps of Phobos, Deimos, the Galilean moons, Saturn's and Uranus's major moons, Triton, Pluto and Charon",
+    "source": "https://github.com/nasa/NASA-3D-Resources"
+  },
+  "textures": {},
+  "photos": {}
+}
