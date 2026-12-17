@@ -1,0 +1,133 @@
+<div class="stage">
+  <canvas #cv class="gl" aria-label="3D view of the Solar System. Drag to look around, scroll or pinch to zoom, tap a name to select it."></canvas>
+  <div #lbls class="labels" aria-hidden="false"></div>
+
+  @if (error()) {
+    <div class="fatal glass"><h2>3D unavailable</h2><p>{{ error() }}</p><a routerLink="/" class="df-btn">Back home</a></div>
+  }
+  @if (loading() !== null) {
+    <div class="loading glass" role="status"><span class="bar"><i [style.width.%]="loading()"></i></span>Loading NASA imagery · {{ loading() }}%</div>
+  }
+
+  <!-- top: where you are -->
+  <header class="where glass">
+    <button type="button" class="crumb" (click)="overview()" title="Whole Solar System (H)">Solar System</button>
+    <span class="sep">›</span>
+    <b>{{ targetName() }}</b>
+    <span class="alt">{{ altitude() }}</span>
+  </header>
+
+  <!-- right: tools -->
+  <nav class="tools" aria-label="Explorer tools">
+    <button type="button" class="ib glass" (click)="openSearch()" aria-label="Search (/)" title="Search (/)"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg></button>
+    <button type="button" class="ib glass" (click)="overview()" aria-label="Whole Solar System (H)" title="Whole Solar System (H)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5" /><ellipse cx="12" cy="12" rx="9.5" ry="4" /></svg></button>
+    <button type="button" class="ib glass" [attr.aria-pressed]="orbits()" (click)="toggleOrbits()" aria-label="Orbits (O)" title="Orbits (O)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke-dasharray="3 3" /><circle cx="19.5" cy="9" r="1.6" /></svg></button>
+    <button type="button" class="ib glass" [attr.aria-pressed]="labels()" (click)="toggleLabels()" aria-label="Labels (L)" title="Labels (L)"><svg viewBox="0 0 24 24"><path d="M4 7h10l5 5-5 5H4z" /></svg></button>
+    <button type="button" class="ib glass" [attr.aria-pressed]="compareOpen()" (click)="compareOpen.set(!compareOpen())" aria-label="Compare sizes (C)" title="Compare sizes (C)"><svg viewBox="0 0 24 24"><circle cx="8" cy="14" r="5" /><circle cx="18" cy="16" r="3" /></svg></button>
+    <button type="button" class="ib glass" (click)="zoom(0.6)" aria-label="Zoom in (+)"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12" /></svg></button>
+    <button type="button" class="ib glass" (click)="zoom(1.6)" aria-label="Zoom out (−)"><svg viewBox="0 0 24 24"><path d="M6 12h12" /></svg></button>
+    <button type="button" class="ib glass" (click)="helpOpen.set(!helpOpen())" aria-label="Keyboard shortcuts (?)" title="Keyboard (?)"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="2" /><path d="M7 11h.01M11 11h.01M15 11h.01M8 15h8" /></svg></button>
+    <a class="ib glass" routerLink="/explore/galaxy" aria-label="Galaxy and universe (classic explorer)" title="Galaxy & universe"><svg viewBox="0 0 24 24"><path d="M12 12m-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M4 12c0-4.4 3.6-8 8-8M20 12c0 4.4-3.6 8-8 8M6 5.5C3.6 7.2 2 9.5 2 12M18 18.5c2.4-1.7 4-4 4-6.5" /></svg></a>
+  </nav>
+
+  <!-- search -->
+  @if (searchOpen()) {
+    <div class="search glass" role="dialog" aria-label="Find an object">
+      <input id="df-search" type="search" placeholder="Planet, moon or spacecraft" [value]="query()" (input)="query.set($any($event.target).value)" (keydown.enter)="results()[0] && go(results()[0].id)" />
+      @if (results().length) {
+        <ul class="res">
+          @for (r of results(); track r.id) {
+            <li><button type="button" (click)="go(r.id)"><i [style.background]="r.colour"></i>{{ r.name }}<small>{{ r.kind }}</small></button></li>
+          }
+        </ul>
+      } @else {
+        @for (g of groups; track g.title) {
+          <h3>{{ g.title }}</h3>
+          <div class="chips">
+            @for (id of g.ids; track id) { <button type="button" class="chip" (click)="go(id)">{{ nameOf(id) }}</button> }
+          </div>
+        }
+      }
+    </div>
+  }
+
+  <!-- info panel -->
+  @if (info(); as i) {
+    <aside class="panel glass" [class.closed]="!panelOpen()" aria-label="Object information">
+      <button type="button" class="grab" (click)="panelOpen.set(!panelOpen())" [attr.aria-expanded]="panelOpen()" aria-label="Show or hide details"></button>
+      <div class="head">
+        <div>
+          <h2>{{ entry()?.name }}</h2>
+          <p class="sub">{{ i.subtitle }}</p>
+        </div>
+        <button type="button" class="df-btn primary go" (click)="go(selected()!)" [disabled]="state()?.target === selected() && !state()?.flying">{{ state()?.target === selected() ? 'Here' : 'Go to' }}</button>
+      </div>
+      @if (panelOpen()) {
+        <div class="scroll">
+          @if (photo(); as p) {
+            <figure>
+              <img [src]="p.src" [alt]="p.title" loading="lazy" />
+              <figcaption>{{ p.title }} · {{ p.credit }}@if (p.date) { · {{ p.date.slice(0, 4) }} }@if (p.page) { · <a [href]="p.page" target="_blank" rel="noopener">NASA ↗</a> }</figcaption>
+            </figure>
+          }
+          <p class="blurb">{{ i.blurb }}</p>
+          <dl class="facts">
+            @for (f of i.facts; track f.label) {
+              <div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>
+            }
+          </dl>
+          @if (i.approx) { <p class="approx">{{ i.approx }}</p> }
+          <p class="src">Source: <a [href]="i.source.url" target="_blank" rel="noopener">{{ i.source.title }} ↗</a></p>
+        </div>
+      }
+    </aside>
+  }
+
+  <!-- compare sizes -->
+  @if (compareOpen()) {
+    <div class="compare glass" role="dialog" aria-label="Size comparison">
+      <h3>Compare sizes</h3>
+      @if (compare().length) {
+        <div class="discs">
+          @for (c of compare(); track c.id) {
+            <figure><span [style.width.px]="c.px * 2" [style.height.px]="c.px * 2" [style.background]="c.colour"></span><figcaption>{{ c.name }}<small>{{ fmtR(c.r) }}</small></figcaption></figure>
+          }
+        </div>
+      } @else {
+        <p class="df-muted">Spacecraft are far too small to compare with worlds: the ISS is 109 m across, Earth 12,742 km.</p>
+      }
+      <button type="button" class="df-btn" (click)="compareOpen.set(false)">Close</button>
+    </div>
+  }
+
+  <!-- keyboard help -->
+  @if (helpOpen()) {
+    <div class="help glass" role="dialog" aria-label="Keyboard shortcuts">
+      <h3>Keyboard</h3>
+      <dl>
+        <div><dt>G</dt><dd>Go to the selected object</dd></div>
+        <div><dt>Drag · scroll</dt><dd>Look around · zoom</dd></div>
+        <div><dt>Double-click</dt><dd>Fly to an object</dd></div>
+        <div><dt>Space</dt><dd>Pause or play time</dd></div>
+        <div><dt>, .</dt><dd>Slower · faster time</dd></div>
+        <div><dt>R</dt><dd>Run time backwards</dd></div>
+        <div><dt>N</dt><dd>Jump to now</dd></div>
+        <div><dt>/</dt><dd>Search</dd></div>
+        <div><dt>H</dt><dd>Whole Solar System</dd></div>
+        <div><dt>O · L · C</dt><dd>Orbits · labels · compare sizes</dd></div>
+      </dl>
+    </div>
+  }
+
+  <!-- time -->
+  <div class="time glass" role="group" aria-label="Time controls">
+    <button type="button" class="ib" (click)="reverse()" [attr.aria-pressed]="state()?.reverse" aria-label="Reverse time (R)" title="Reverse (R)"><svg viewBox="0 0 24 24"><path d="M10 7l-5 5 5 5M5 12h14" /></svg></button>
+    <button type="button" class="ib" (click)="slower()" aria-label="Slower (,)"><svg viewBox="0 0 24 24"><path d="M11 6l-6 6 6 6M19 6l-6 6 6 6" /></svg></button>
+    <button type="button" class="ib play" (click)="pause()" [attr.aria-label]="state()?.paused ? 'Play (Space)' : 'Pause (Space)'">
+      @if (state()?.paused) { <svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" /></svg> } @else { <svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14" /></svg> }
+    </button>
+    <button type="button" class="ib" (click)="faster()" aria-label="Faster (.)"><svg viewBox="0 0 24 24"><path d="M13 6l6 6-6 6M5 6l6 6-6 6" /></svg></button>
+    <div class="clock"><b>{{ rateText() }}</b><small>{{ dateText() }}</small></div>
+    <button type="button" class="now" (click)="now()" title="Now (N)">Now</button>
+  </div>
+</div>

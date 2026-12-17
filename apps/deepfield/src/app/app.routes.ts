@@ -8,8 +8,13 @@ export const appRoutes: Route[] = [
   },
   {
     path: 'explore',
+    loadComponent: () => import('@deepfield/explorer').then((m) => m.SolarExplorer),
+    title: 'Solar System · Deepfield',
+  },
+  {
+    path: 'explore/galaxy',
     loadComponent: () => import('@deepfield/explorer').then((m) => m.Explorer),
-    title: 'Explore the Universe · Deepfield',
+    title: 'Galaxy & universe · Deepfield',
   },
   {
     path: 'gravity',

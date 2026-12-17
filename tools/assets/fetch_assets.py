@@ -58,16 +58,16 @@ TEXTURES = {
 # "local": photo committed by hand (credit recorded in credits.json), never re-fetched.
 NOT_ALWAYS = ["conference", "briefing", "artist", "illustration", "concept", "logo", "poster", "animation", "infographic", "model", "mission patch"]
 PHOTOS = {
-    "sun": {"q": "Solar Dynamics Observatory sun full disk", "must": ["sun"], "not": ["eclipse", "sunset", "sunrise", "earth", "astronaut", "station"]},
-    "mercury": {"q": "MESSENGER Mercury global color mosaic", "must": ["mercury"], "not": ["transit", "launch", "rocket", "team"]},
+    "sun": {"q": ["Solar Dynamics Observatory sun full disk", "SDO sun", "sun ultraviolet SDO"], "must": ["sun"], "not": ["eclipse", "sunset", "sunrise", "earth", "astronaut", "station"]},
+    "mercury": {"q": ["MESSENGER Mercury global color mosaic", "Mercury MESSENGER", "Mercury enhanced color"], "must": ["mercury"], "not": ["transit", "launch", "rocket", "team"]},
     "venus": {"q": "Venus Mariner 10 global", "must": ["venus"], "not": ["transit"]},
     "earth": {"id": "as17-148-22727", "q": "Blue Marble Apollo 17", "must": ["earth"]},
     "moon": {"local": True},
-    "mars": {"q": "Mars Hubble Space Telescope", "must": ["mars"], "not": ["rover", "helicopter", "perseverance", "curiosity", "launch", "sample"]},
-    "jupiter": {"q": "Jupiter Hubble Space Telescope", "must": ["jupiter"], "not": ["launch", "spacecraft", "comet"]},
+    "mars": {"q": ["Mars Hubble Space Telescope", "Mars Viking global mosaic"], "must": ["mars"], "not": ["rover", "helicopter", "perseverance", "curiosity", "launch", "sample"]},
+    "jupiter": {"q": ["Jupiter Juno global", "Jupiter Hubble Space Telescope", "Jupiter Cassini"], "must": ["jupiter"], "not": ["launch", "spacecraft", "comet"]},
     "saturn": {"q": "Saturn Cassini global mosaic", "must": ["saturn"], "not": ["rocket", "launch", "v "]},
     "uranus": {"q": "Uranus Voyager 2", "must": ["uranus"]},
-    "neptune": {"q": "Neptune Voyager 2 full disk", "must": ["neptune"], "not": ["false color", "haze"]},
+    "neptune": {"q": ["Neptune Voyager 2 full disk", "Neptune Voyager", "Neptune Great Dark Spot"], "must": ["neptune"], "not": ["false color", "haze"]},
     "pluto": {"q": "Pluto New Horizons enhanced color", "must": ["pluto"]},
 }
 
@@ -128,14 +128,20 @@ def photos(credits: dict) -> None:
                 res = json.loads(get(f"{api}/search?nasa_id={urllib.parse.quote(spec['id'])}"))
                 items = res["collection"]["items"]
                 item = items[0] if items else None
-            if item is None:
-                res = json.loads(get(f"{api}/search?media_type=image&q={urllib.parse.quote(spec['q'])}"))
+            queries = spec["q"] if isinstance(spec["q"], list) else [spec["q"]]
+            for q in queries:
+                if item is not None:
+                    break
+                res = json.loads(get(f"{api}/search?media_type=image&q={urllib.parse.quote(q)}"))
                 for it in res["collection"]["items"]:
                     if ok_title(it["data"][0].get("title", ""), spec):
                         item = it
                         break
             if item is None:
+                # never keep a stale photo that no longer passes the filters
                 print("  no match")
+                (d / f"{body}.jpg").unlink(missing_ok=True)
+                credits["photos"].pop(body, None)
                 continue
             meta = item["data"][0]
             nasa_id = meta["nasa_id"]

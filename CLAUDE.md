@@ -22,7 +22,7 @@ change a parameter and see what the physics does. Owner: Rahul (frontend enginee
 | physics     | packages/physics          | type:physics | Pure TypeScript formulas, SI units. No Angular, no DOM. Every function unit-tested                        |
 | data        | packages/data             | type:data    | Real datasets: bodies (NASA fact sheets, J2000 elements), missions (agency dates)                         |
 | ui          | packages/ui               | type:ui      | Slider, Stat, Segmented, LineChart (SVG), LabHeader, SourceNote, formatters, `animationLoop`, `fitCanvas` |
-| explorer    | packages/explorer         | type:feature | Hosts the original WebGL explorer (`apps/deepfield/public/explorer/index.html`) in an iframe              |
+| explorer    | packages/explorer         | type:feature | `/explore`: Three.js Solar System engine (`lib/engine`) + info panel; `/explore/galaxy`: original explorer in an iframe |
 | gravity     | packages/labs/gravity     | type:feature | Weigh yourself, N-body orbit experiments, extreme gravity (GR), gravity train                             |
 | dark-matter | packages/labs/dark-matter | type:feature | Rotation curves (vs Gaia data), switch-off galaxy, lensing ray tracer, cosmic budget                      |
 | antimatter  | packages/labs/antimatter  | type:feature | Bubble-chamber tracks, annihilation energy, history                                                       |
@@ -51,16 +51,28 @@ Read `DESIGN.md` before any UI work. Tokens live in `apps/deepfield/public/desig
 3. Never invent data points. If a dataset is not available, use a published fit and label it as one (see `milkyWayEilers2019`).
 4. Add a unit test that checks a new formula against a known textbook or published value before using it in a lab.
 
-## Explorer port (planned)
+## Explorer
 
-The explorer is still the original single-file engine (Three.js r128, vendored in `public/explorer/vendor`, real maps in
-`public/explorer/data`). Port it into `packages/explorer` step by step, keeping the iframe working until each step is done:
+`/explore` is the new engine in `packages/explorer/src/lib/engine` (Three.js 0.187, `three/addons`):
 
-1. Move constants/data tables (stars, planets, moons, galaxies, satellites) into `@deepfield/data`.
-2. Move orbit maths (Kepler, GMST, Moon phase) into `@deepfield/physics` with tests.
-3. Port shaders to `.glsl` files and the scene graph to services on current `three`, rendering into a canvas owned by an Angular component.
-4. Replace the engine's DOM UI (sheet, crumbs, search) with Angular components using `@deepfield/ui`.
-5. Let labs open the explorer at a body (`/explore?body=mars&lat=…&lon=…`) — e.g. mission landing sites.
+- `catalog.ts`: every object (Sun, planets, Pluto, 21 moons, 6 spacecraft) with radius, texture, NASA model and a
+  `position(jd)` function. Planets use JPL approximate elements and the Moon the Almanac series (`@deepfield/physics`
+  `ephemeris.ts`); other moons are circular equatorial orbits; spacecraft say what is approximate in `approx`.
+- Orientation: IAU WGCCRE rotation models (`bodyToEcliptic`), so day and night, tilts and surface sites are real.
+  Note the IAU measures W from the equator's node: Earth's W is GMST − 90° (tested via the sub-solar point).
+- `materials.ts`: shaders (day/night Earth, clouds, atmosphere, Saturn's ring with shadow, galactic sky). Every shader
+  must include the logarithmic depth buffer chunks, each `#include` on its own line.
+- `engine.ts`: floating origin (positions in km, re-centred on the camera target each frame), log-distance flights,
+  labels as DOM buttons in an overlay, point sprites for far bodies, models lazy-loaded within 30,000 km.
+- `solar-explorer.ts` + `info.ts`: the Angular shell (search, info panel with NASA photo and fact sheet, time bar,
+  compare sizes, keyboard). Facts come from `FACT_SHEET` / `MAJOR_MOONS` in `@deepfield/data`.
+
+Assets in `apps/deepfield/public/assets` (not linted or formatted): textures and NASA photos come from
+`tools/assets/fetch_assets.py`, run by `.github/workflows/assets.yml` (the sandbox cannot reach those hosts);
+models from NASA-3D-Resources, cleaned with `tools/blender/prepare_model.py`. Credits: `assets/credits.json`.
+
+Still to port from the classic explorer: stars, constellations, galaxies, the universe scale and landing on terrain.
+Then let labs open the explorer at a body (`/explore?body=mars&lat=…&lon=…`).
 
 ## Ideas backlog
 

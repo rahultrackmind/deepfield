@@ -53,3 +53,21 @@ describe('orientation (IAU rotation models)', () => {
     for (let i = 0; i < 3; i++) expect(Math.hypot(m[i * 3], m[i * 3 + 1], m[i * 3 + 2])).toBeCloseTo(1, 10);
   });
 });
+
+describe('Earth day and night', () => {
+  // Sub-solar point = where the Sun is overhead. Checked against the equation of time:
+  // on 17 Dec 2026 at 12:00 UTC the Sun is overhead near 1°W, 23.4°S.
+  it('puts the Sun overhead at the right place', () => {
+    const jd = julianDate(new Date('2026-12-17T12:00:00Z'));
+    const e = planetPosition('earth', jd);
+    const toSun: Vec3 = [-e[0], -e[1], -e[2]];
+    const m = bodyToEcliptic('earth', jd);
+    // transpose = ecliptic → body
+    const b: Vec3 = [m[0] * toSun[0] + m[3] * toSun[1] + m[6] * toSun[2], m[1] * toSun[0] + m[4] * toSun[1] + m[7] * toSun[2], m[2] * toSun[0] + m[5] * toSun[1] + m[8] * toSun[2]];
+    const r = Math.hypot(...b);
+    const lat = (Math.asin(b[2] / r) * 180) / Math.PI;
+    const lon = (Math.atan2(b[1], b[0]) * 180) / Math.PI;
+    expect(lat).toBeCloseTo(-23.4, 0);
+    expect(Math.abs(lon + 1)).toBeLessThan(1.5);
+  });
+});

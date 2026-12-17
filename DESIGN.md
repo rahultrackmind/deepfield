@@ -67,6 +67,14 @@ Route changes use the browser's View Transitions. All durations become 0 under `
 - **Callout** `.df-callout`: one sentence about what to notice.
 - **Source note** `df-source`: required under every figure that shows real or modelled numbers.
 
+## 3D explorer
+
+- The 3D view fills the screen; controls float over it on glass (`--color-surface-glass` + `--blur-glass`).
+- Top left: where you are (Solar System › target, distance in mono Ion blue). Right: a column of 44 px icon buttons. Bottom centre: the time bar, with play as the one Ion button.
+- Info panel: bottom-left sheet on desktop, a compact bottom sheet on phones (collapsed by default, tap the handle). Order: name and type, Go to, NASA photo with credit, plain-English summary, fact grid in mono, what is approximate (Solar amber rule), source link.
+- Labels in the scene: 12 px Inter with a ring marker; moons smaller and dimmer; spacecraft in Solar amber with a diamond; the selection turns Ion blue.
+- Every interaction has a key (`?` lists them), and nothing depends on hover.
+
 ## Rules for new work
 
 - Never hard-code a colour, font or size in a component: use a token. Canvas code that needs literal colours uses the token's hex value and says which token in a comment.
