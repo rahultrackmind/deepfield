@@ -6,3 +6,4 @@ export * from './lib/bessel';
 export * from './lib/dark-matter';
 export * from './lib/antimatter';
 export * from './lib/presets';
+export * from './lib/ephemeris';

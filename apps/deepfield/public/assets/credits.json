@@ -143,12 +143,12 @@
       "page": "https://images.nasa.gov/details/as17-148-22727"
     },
     "moon": {
-      "title": "\"Pink\" Full Moon and Partial Lunar Eclipse on April 25, 2013",
-      "nasa_id": "GSFC_20171208_Archive_e001515",
-      "center": "GSFC",
-      "date": "2017-12-08",
-      "credit": "NASA",
-      "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001515"
+      "title": "The Moon",
+      "nasa_id": "",
+      "center": "",
+      "date": "",
+      "credit": "NASA (nasa/NASA-3D-Resources, Images and Textures/Moon)",
+      "page": "https://github.com/nasa/NASA-3D-Resources"
     },
     "saturn": {
       "title": "The Greatest Saturn Portrait ...Yet",

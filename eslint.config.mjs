@@ -8,6 +8,7 @@ export default [
     ignores: [
       '**/dist',
       '**/public/explorer/**',
+      '**/public/assets/**',
       '**/vite.config.*.timestamp*',
       '**/vitest.config.*.timestamp*',
     ],

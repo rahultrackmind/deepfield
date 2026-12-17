@@ -54,20 +54,27 @@ TEXTURES = {
 }
 
 # Photos for the explorer's wiki panel. A pinned NASA id wins; otherwise the first
-# search result whose title mentions `must` is used.
+# search result whose title contains every `must` word and none of the `not` words.
+# "local": photo committed by hand (credit recorded in credits.json), never re-fetched.
+NOT_ALWAYS = ["conference", "briefing", "artist", "illustration", "concept", "logo", "poster", "animation", "infographic", "model", "mission patch"]
 PHOTOS = {
-    "sun": {"q": "Solar Dynamics Observatory full disk sun", "must": "sun"},
-    "mercury": {"q": "MESSENGER Mercury global mosaic", "must": "mercury"},
-    "venus": {"q": "Venus Mariner 10 global", "must": "venus"},
-    "earth": {"id": "as17-148-22727", "q": "Blue Marble Apollo 17", "must": "earth"},
-    "moon": {"q": "full moon Lunar Reconnaissance Orbiter", "must": "moon"},
-    "mars": {"q": "Mars Hubble Space Telescope global view", "must": "mars"},
-    "jupiter": {"q": "Jupiter Hubble OPAL", "must": "jupiter"},
-    "saturn": {"q": "Saturn Cassini global mosaic", "must": "saturn"},
-    "uranus": {"q": "Uranus Voyager 2", "must": "uranus"},
-    "neptune": {"q": "Neptune Voyager 2 full disk", "must": "neptune"},
-    "pluto": {"q": "Pluto New Horizons enhanced color", "must": "pluto"},
+    "sun": {"q": "Solar Dynamics Observatory sun full disk", "must": ["sun"], "not": ["eclipse", "sunset", "sunrise", "earth", "astronaut", "station"]},
+    "mercury": {"q": "MESSENGER Mercury global color mosaic", "must": ["mercury"], "not": ["transit", "launch", "rocket", "team"]},
+    "venus": {"q": "Venus Mariner 10 global", "must": ["venus"], "not": ["transit"]},
+    "earth": {"id": "as17-148-22727", "q": "Blue Marble Apollo 17", "must": ["earth"]},
+    "moon": {"local": True},
+    "mars": {"q": "Mars Hubble Space Telescope", "must": ["mars"], "not": ["rover", "helicopter", "perseverance", "curiosity", "launch", "sample"]},
+    "jupiter": {"q": "Jupiter Hubble Space Telescope", "must": ["jupiter"], "not": ["launch", "spacecraft", "comet"]},
+    "saturn": {"q": "Saturn Cassini global mosaic", "must": ["saturn"], "not": ["rocket", "launch", "v "]},
+    "uranus": {"q": "Uranus Voyager 2", "must": ["uranus"]},
+    "neptune": {"q": "Neptune Voyager 2 full disk", "must": ["neptune"], "not": ["false color", "haze"]},
+    "pluto": {"q": "Pluto New Horizons enhanced color", "must": ["pluto"]},
 }
+
+
+def ok_title(title: str, spec: dict) -> bool:
+    t = title.lower()
+    return all(w in t for w in spec.get("must", [])) and not any(w in t for w in spec.get("not", []) + NOT_ALWAYS)
 
 
 def get(url: str, tries: int = 3) -> bytes:
@@ -112,6 +119,9 @@ def photos(credits: dict) -> None:
     api = "https://images-api.nasa.gov"
     for body, spec in PHOTOS.items():
         print(f"photo {body}")
+        if spec.get("local"):
+            print("  kept local photo")
+            continue
         try:
             item = None
             if "id" in spec:
@@ -121,7 +131,7 @@ def photos(credits: dict) -> None:
             if item is None:
                 res = json.loads(get(f"{api}/search?media_type=image&q={urllib.parse.quote(spec['q'])}"))
                 for it in res["collection"]["items"]:
-                    if spec["must"] in it["data"][0].get("title", "").lower():
+                    if ok_title(it["data"][0].get("title", ""), spec):
                         item = it
                         break
             if item is None:
