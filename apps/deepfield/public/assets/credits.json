@@ -119,12 +119,12 @@
   },
   "photos": {
     "mercury": {
-      "title": "NASA News Conference on Mercury's Polar Regions",
-      "nasa_id": "GSFC_20171208_Archive_e001632",
-      "center": "GSFC",
-      "date": "2017-12-08",
-      "credit": "NASA",
-      "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001632"
+      "title": "MESSENGER Discovers Volcanoes on Mercury",
+      "nasa_id": "PIA10942",
+      "center": "JPL",
+      "date": "2008-07-11",
+      "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington",
+      "page": "https://images.nasa.gov/details/PIA10942"
     },
     "venus": {
       "title": "Venus from Mariner 10",
@@ -167,12 +167,12 @@
       "page": "https://images.nasa.gov/details/PIA18182"
     },
     "neptune": {
-      "title": "Neptune False Color Image of Haze",
-      "nasa_id": "PIA00057",
+      "title": "Neptune Rings",
+      "nasa_id": "PIA01493",
       "center": "JPL",
-      "date": "1996-01-29",
+      "date": "1998-10-30",
       "credit": "NASA/JPL",
-      "page": "https://images.nasa.gov/details/PIA00057"
+      "page": "https://images.nasa.gov/details/PIA01493"
     },
     "pluto": {
       "title": "Pluto in Extended Color",
@@ -191,12 +191,20 @@
       "page": "https://images.nasa.gov/details/S91-32389"
     },
     "jupiter": {
-      "title": "Jupiter Eruptions",
-      "nasa_id": "PIA10224",
+      "title": "Jupiter's Stormy North",
+      "nasa_id": "PIA21976",
       "center": "JPL",
-      "date": "2008-01-25",
-      "credit": "NASA/ESA",
-      "page": "https://images.nasa.gov/details/PIA10224"
+      "date": "2018-01-25",
+      "credit": "NASA",
+      "page": "https://images.nasa.gov/details/PIA21976"
+    },
+    "sun": {
+      "title": "NASA's SDO Sees Giant Filament on the Sun",
+      "nasa_id": "GSFC_20171208_Archive_e000790",
+      "center": "GSFC",
+      "date": "2017-12-08",
+      "credit": "NASA",
+      "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000790"
     }
   }
 }
