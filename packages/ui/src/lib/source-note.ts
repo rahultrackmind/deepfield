@@ -6,18 +6,19 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<ng-content />
     @if (href()) {
-      <a [href]="href()" target="_blank" rel="noopener">{{ linkText() }}</a>
+      <a [href]="href()" target="_blank" rel="noopener">{{ linkText() }} ↗</a>
     }`,
   styles: `
     :host {
       display: block;
-      font-size: 12px;
-      color: var(--df-muted);
-      line-height: 1.5;
-      margin-top: 10px;
+      font: var(--text-caption);
+      font-weight: 400;
+      color: var(--color-text-subtle);
+      margin-top: var(--space-3);
     }
     a {
-      color: var(--df-accent);
+      color: var(--color-accent);
+      margin-left: 2px;
     }
   `,
 })

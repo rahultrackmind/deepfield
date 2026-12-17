@@ -70,12 +70,12 @@ const days = (a: string, b: string) =>
                   y1="80"
                   x2="380"
                   y2="80"
-                  stroke="rgba(154,166,189,.4)"
+                  stroke="rgba(133,145,171,.4)"
                   stroke-dasharray="4 5"
                 />
                 <circle cx="300" cy="80" r="7" fill="#4f8fe8" />
                 <text x="300" y="110" text-anchor="middle">Earth</text>
-                <circle cx="345" cy="80" r="4" fill="#ffb46b" />
+                <circle cx="345" cy="80" r="4" fill="#ffb648" />
                 <text x="345" y="60" text-anchor="middle">L2 · Webb</text>
                 <text x="322" y="140" text-anchor="middle" class="small">
                   1.5 million km (not to scale)
@@ -132,7 +132,8 @@ const days = (a: string, b: string) =>
         </ol>
         @if (m.site) {
           <p class="df-muted" style="margin-top:10px">
-            Landing site: <b style="color:var(--df-text)">{{ m.site.name }}</b>,
+            Landing site:
+            <b style="color:var(--color-text)">{{ m.site.name }}</b>,
             {{ fmt(Math.abs(m.site.lat), 4) }}°{{ m.site.lat < 0 ? 'S' : 'N' }}
             {{ fmt(Math.abs(m.site.lon), 4) }}°{{ m.site.lon < 0 ? 'W' : 'E' }}.
             Find it in Explore by landing on the
@@ -152,7 +153,7 @@ const days = (a: string, b: string) =>
       text-decoration: none;
     }
     .eyebrow {
-      color: var(--df-accent);
+      color: var(--color-accent);
       font-size: 12px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -180,19 +181,19 @@ const days = (a: string, b: string) =>
       font-size: 14px;
     }
     .d {
-      color: var(--df-accent);
+      color: var(--color-accent);
       font-variant-numeric: tabular-nums;
       display: grid;
     }
     .d small {
-      color: var(--df-muted);
+      color: var(--color-text-muted);
     }
     .l2 {
       width: 100%;
       height: auto;
     }
     .l2 text {
-      fill: var(--df-muted);
+      fill: var(--color-text-muted);
       font-size: 12px;
     }
     .l2 .small {
@@ -302,7 +303,7 @@ export class MissionDetail {
           {
             label: 'Voyager 1’s speed today',
             value: 'about 17 km/s',
-            hint: 'fast enough never to return',
+            hint: 'more than 3 AU a year (NASA) — fast enough never to return',
           },
           {
             label: 'Launch to interstellar space',

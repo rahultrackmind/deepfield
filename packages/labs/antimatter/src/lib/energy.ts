@@ -66,8 +66,7 @@ const HIROSHIMA_KT = 15;
         <div class="bars">
           @for (b of bars; track b.name) {
             <div class="bar">
-              <span class="n">{{ b.name }}</span
-              ><span class="track"
+              <span class="n">{{ b.name }}</span><span class="track"
                 ><i
                   [style.width.%]="b.w"
                   [style.background]="b.color"
@@ -116,7 +115,7 @@ const HIROSHIMA_KT = 15;
     }
     .v {
       text-align: right;
-      color: var(--df-muted);
+      color: var(--color-text-muted);
       font-variant-numeric: tabular-nums;
     }
   `,
@@ -170,10 +169,10 @@ export class AmEnergy {
       label: v >= 0.01 ? `${fmt(v * 100, 3)} %` : `${fmt(v * 100, 2)} %`,
     });
     return [
-      row('Chemical', e.chemical, '#9aa6bd'),
-      row('Fission', e.fission, '#7be0a6'),
+      row('Chemical', e.chemical, '#8591ab'),
+      row('Fission', e.fission, '#4ade9b'),
       row('Fusion', e.fusion, '#ffd27a'),
-      row('Annihilation', e.annihilation, '#ff7a7a'),
+      row('Annihilation', e.annihilation, '#ff6b6b'),
     ];
   })();
 }

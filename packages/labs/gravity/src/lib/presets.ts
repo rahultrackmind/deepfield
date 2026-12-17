@@ -75,7 +75,7 @@ const fig8 = (): Body[] => {
       vx: -v3[0] / 2,
       vy: -v3[1] / 2,
       r: 0.02,
-      color: '#ffb46b',
+      color: '#ffb648',
     },
     {
       name: 'B',
@@ -85,7 +85,7 @@ const fig8 = (): Body[] => {
       vx: -v3[0] / 2,
       vy: -v3[1] / 2,
       r: 0.02,
-      color: '#9cc8ff',
+      color: '#7cc4ff',
     },
     {
       name: 'C',
@@ -95,7 +95,7 @@ const fig8 = (): Body[] => {
       vx: v3[0],
       vy: v3[1],
       r: 0.02,
-      color: '#7be0a6',
+      color: '#4ade9b',
     },
   ];
 };
@@ -163,7 +163,7 @@ const binary = (): Body[] => {
       vx: -vP,
       vy: 0,
       r: 5e7,
-      color: '#9cc8ff',
+      color: '#7cc4ff',
     },
   ];
 };

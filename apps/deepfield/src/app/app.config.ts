@@ -7,6 +7,7 @@ import {
   provideRouter,
   withComponentInputBinding,
   withInMemoryScrolling,
+  withViewTransitions,
 } from '@angular/router';
 import { appRoutes } from './app.routes';
 import { locationFeatures } from './router-location';
@@ -20,6 +21,7 @@ export const appConfig: ApplicationConfig = {
       ...locationFeatures,
       withComponentInputBinding(),
       withInMemoryScrolling({ scrollPositionRestoration: 'top' }),
+      withViewTransitions({ skipInitialTransition: true }),
     ),
   ],
 };

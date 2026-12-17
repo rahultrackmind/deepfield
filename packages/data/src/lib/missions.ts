@@ -68,13 +68,17 @@ export const MISSIONS: Mission[] = [
     site: {
       body: 'moon',
       lat: -69.373,
-      lon: 32.319,
-      name: 'Shiv Shakti point',
+      lon: 32.32,
+      name: 'Statio Shiv Shakti (IAU, 2024)',
     },
     sources: [
       {
-        title: 'ISRO – Chandrayaan-3',
-        url: 'https://www.isro.gov.in/Chandrayaan3_Details.html',
+        title: 'ISRO – Chandrayaan-3 landing brochure',
+        url: 'https://www.isro.gov.in/NSPD2024/assets/pdf/CH3%20Landing%20Brochure-Pagewise.pdf',
+      },
+      {
+        title: 'USGS/IAU Gazetteer – Statio Shiv Shakti',
+        url: 'https://planetarynames.wr.usgs.gov/Feature/16272',
       },
     ],
   },
@@ -132,14 +136,22 @@ export const MISSIONS: Mission[] = [
         label: 'Trans-Mars injection',
         detail: 'Leaves Earth’s sphere of influence a few days later.',
       },
-      { date: '2014-09-24T02:00:00Z', label: 'Mars orbit insertion' },
+      {
+        date: '2014-09-24T01:47:32Z',
+        label: 'Mars orbit insertion',
+        detail: 'First attempt; India became the fourth to reach Mars orbit.',
+      },
     ],
     question:
       'Its cruise took about 298 days. A Hohmann transfer takes about 259. Why do real missions differ, and when is the next window?',
     sources: [
       {
         title: 'ISRO – Mars Orbiter Mission',
-        url: 'https://www.isro.gov.in/MarsOrbiterMissionSpacecraft.html',
+        url: 'https://www.isro.gov.in/Mars%20Orbiter%20Mission.html',
+      },
+      {
+        title: 'NASA – Mars Orbiter Mission',
+        url: 'https://science.nasa.gov/mission/mom/',
       },
     ],
   },
@@ -225,13 +237,17 @@ export const MISSIONS: Mission[] = [
     events: [
       { date: '2021-12-25T12:20:00Z', label: 'Launch from Kourou' },
       { date: '2022-01-08T00:00:00Z', label: 'Mirror fully deployed' },
-      { date: '2022-01-24T19:00:00Z', label: 'Arrives in orbit around L2' },
+      { date: '2022-01-24T19:05:00Z', label: 'Arrives in orbit around L2' },
       { date: '2022-07-12T00:00:00Z', label: 'First science images released' },
     ],
     question:
       'Why does a telescope 1% farther from the Sun than Earth still take exactly one year to orbit? Find L2 yourself.',
     sources: [
       { title: 'NASA – Webb', url: 'https://science.nasa.gov/mission/webb/' },
+      {
+        title: 'ESA – Webb has arrived at L2',
+        url: 'https://www.esa.int/Science_Exploration/Space_Science/Webb/Webb_has_arrived_at_L2',
+      },
     ],
   },
 ];

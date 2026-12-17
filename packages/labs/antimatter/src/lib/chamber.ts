@@ -82,8 +82,8 @@ const WIDTH_MM = 400;
           <p class="df-callout" style="margin-top:12px">{{ note() }}</p>
         }
         <ul class="key">
-          <li><i style="background:#ff7a7a"></i>positive (e⁺, π⁺, p)</li>
-          <li><i style="background:#9cc8ff"></i>negative (e⁻, π⁻, p̄)</li>
+          <li><i style="background:#ff6b6b"></i>positive (e⁺, π⁺, p)</li>
+          <li><i style="background:#7cc4ff"></i>negative (e⁻, π⁻, p̄)</li>
           <li>
             <i class="dash"></i>photon — leaves no trail, drawn for clarity
           </li>
@@ -106,7 +106,7 @@ const WIDTH_MM = 400;
       display: grid;
       gap: 6px;
       font-size: 13px;
-      color: var(--df-muted);
+      color: var(--color-text-muted);
     }
     .key i {
       display: inline-block;
@@ -201,7 +201,7 @@ export class AmChamber {
       });
       out.push({
         pts: r.pts,
-        color: q > 0 ? '#ff7a7a' : '#9cc8ff',
+        color: q > 0 ? '#ff6b6b' : '#7cc4ff',
         dashed: false,
         delay,
         label,
@@ -331,7 +331,7 @@ export class AmChamber {
       Y = (y: number) => h / 2 - y * s;
     ctx.fillStyle = '#05080f';
     ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = 'rgba(156,200,255,.07)';
+    ctx.fillStyle = 'rgba(124,196,255,.07)';
     for (let gx = 20; gx < w; gx += 28)
       for (let gy = 20; gy < h; gy += 28) {
         ctx.beginPath();
@@ -361,10 +361,10 @@ export class AmChamber {
       }
     }
     ctx.setLineDash([]);
-    ctx.fillStyle = 'rgba(154,166,189,.85)';
+    ctx.fillStyle = 'rgba(133,145,171,.85)';
     ctx.fillText(`B = ${fmt(this.b(), 2)} T into the screen ⊗`, 12, h - 12);
     ctx.fillText('10 cm', w - 12 - 100 * s, h - 22);
-    ctx.strokeStyle = 'rgba(154,166,189,.85)';
+    ctx.strokeStyle = 'rgba(133,145,171,.85)';
     ctx.beginPath();
     ctx.moveTo(w - 12 - 100 * s, h - 16);
     ctx.lineTo(w - 12, h - 16);

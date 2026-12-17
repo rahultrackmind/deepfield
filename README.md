@@ -28,6 +28,10 @@ The production build is a static site in `dist/apps/deepfield/browser`. Any stat
 
 An Nx monorepo: one Angular app (`apps/deepfield`) and libraries for physics (pure TypeScript, unit-tested), data, UI components and one library per lab. See `CLAUDE.md` for the architecture, conventions and the rules the science content follows.
 
+## Design
+
+See `DESIGN.md` and the live `/design` page: Sora, Inter and JetBrains Mono (self-hosted), a deep-space palette with Ion blue and Solar amber, and one token file shared by the app and the explorer.
+
 ## Data and credits
 
-Natural Earth (public domain) · HYG star database v4.1 (CC BY-SA 4.0) · d3-celestial (BSD-3) · Three.js (MIT) · NASA planetary fact sheets · Eilers et al. 2019 (Milky Way rotation) · Planck 2018 cosmological parameters. Mission dates from NASA, ISRO and ESA.
+Natural Earth (public domain) · HYG star database v4.1 (CC BY-SA 4.0) · d3-celestial (BSD-3) · Three.js (MIT) · Sora, Inter, JetBrains Mono (OFL) · NASA Planetary Fact Sheet (NSSDCA) · Eilers et al. 2019 (Milky Way rotation) · Planck 2018 cosmological parameters. Mission dates from NASA, ISRO and ESA.

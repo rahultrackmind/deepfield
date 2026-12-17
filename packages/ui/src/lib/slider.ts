@@ -16,15 +16,17 @@ import {
   template: `
     <div class="row">
       <span class="label">{{ label() }}</span>
-      <span class="value">{{ display() }}</span>
+      <output class="value">{{ display() }}</output>
     </div>
     <input
       type="range"
       [attr.aria-label]="label()"
+      [attr.aria-valuetext]="display()"
       [min]="lo()"
       [max]="hi()"
       [step]="log() ? 0.001 : step()"
       [value]="pos()"
+      [style.--fill.%]="fill()"
       (input)="onInput($any($event.target).valueAsNumber)"
     />
   `,
@@ -35,22 +37,19 @@ import {
     .row {
       display: flex;
       justify-content: space-between;
-      gap: 12px;
-      font-size: 13px;
-      margin-bottom: 4px;
+      align-items: baseline;
+      gap: var(--space-3);
+      margin-bottom: var(--space-1);
     }
     .label {
-      color: var(--df-muted);
+      font: var(--text-small);
+      color: var(--color-text-muted);
     }
     .value {
-      color: var(--df-text);
-      font-variant-numeric: tabular-nums;
+      font: 500 0.875rem/1.2 var(--font-mono);
+      color: var(--color-text);
       text-align: right;
-    }
-    input {
-      width: 100%;
-      accent-color: var(--df-accent);
-      height: 28px;
+      font-variant-numeric: tabular-nums;
     }
   `,
 })
@@ -74,6 +73,9 @@ export class Slider {
   );
   protected readonly pos = computed(() =>
     this.log() ? Math.log10(this.value()) : this.value(),
+  );
+  protected readonly fill = computed(
+    () => ((this.pos() - this.lo()) / (this.hi() - this.lo() || 1)) * 100,
   );
   protected readonly display = computed(() => this.format()(this.value()));
 

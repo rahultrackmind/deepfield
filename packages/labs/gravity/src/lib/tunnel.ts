@@ -163,11 +163,11 @@ export class GravityTunnel {
     ctx.stroke();
     // one full oscillation every 6 s of screen time
     const x = Math.cos((this.t * Math.PI * 2) / 6) * half;
-    ctx.fillStyle = '#ffb46b';
+    ctx.fillStyle = '#ffb648';
     ctx.beginPath();
     ctx.arc(cx + x, cy + off, 6, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = 'rgba(154,166,189,.9)';
+    ctx.fillStyle = 'rgba(133,145,171,.9)';
     ctx.font = '12px system-ui';
     ctx.fillText(
       `one-way: ${fmtDuration(this.period() / 2)} (animation sped up)`,

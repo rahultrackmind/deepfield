@@ -51,10 +51,10 @@ import { MissionPlanner } from './planner';
       text-decoration: none;
     }
     .card:hover {
-      border-color: var(--df-accent);
+      border-color: var(--color-accent);
     }
     .tag {
-      color: var(--df-accent);
+      color: var(--color-accent);
       font-size: 12px;
       margin: 0 0 4px;
     }

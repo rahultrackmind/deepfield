@@ -39,7 +39,7 @@ import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
       inset: 0;
       display: grid;
       place-items: center;
-      color: var(--df-muted);
+      color: var(--color-text-muted);
     }
   `,
 })

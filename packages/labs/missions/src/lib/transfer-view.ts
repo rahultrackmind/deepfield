@@ -61,7 +61,7 @@ export class TransferView {
     const date = new Date(this.depart().getTime() + tau * 1000);
     ctx.fillStyle = '#02040a';
     ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = 'rgba(154,166,189,.18)';
+    ctx.strokeStyle = 'rgba(133,145,171,.18)';
     ctx.lineWidth = 1;
     for (const p of PLANETS) {
       const r = p.orbit!.aAU * AU;
@@ -117,7 +117,7 @@ export class TransferView {
     ctx.beginPath();
     ctx.arc(cx + sx * s, cy - sy * s, 3.5, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = 'rgba(154,166,189,.9)';
+    ctx.fillStyle = 'rgba(133,145,171,.9)';
     ctx.fillText(
       `Day ${Math.round(tau / DAY)} · ${date.toISOString().slice(0, 10)}`,
       12,

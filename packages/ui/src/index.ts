@@ -6,3 +6,4 @@ export * from './lib/segmented';
 export * from './lib/line-chart';
 export * from './lib/lab-header';
 export * from './lib/source-note';
+export * from './lib/starfield';

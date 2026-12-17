@@ -1,8 +1,11 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
+  afterRenderEffect,
   input,
   model,
+  viewChildren,
 } from '@angular/core';
 
 export interface SegmentOption<T> {
@@ -10,6 +13,7 @@ export interface SegmentOption<T> {
   label: string;
 }
 
+/** A row of mutually exclusive choices; scrolls sideways on narrow screens. */
 @Component({
   selector: 'df-segmented',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -17,6 +21,7 @@ export interface SegmentOption<T> {
     <div class="seg" role="tablist" [attr.aria-label]="ariaLabel()">
       @for (o of options(); track o.value) {
         <button
+          #opt
           type="button"
           role="tab"
           [attr.aria-selected]="o.value === value()"
@@ -30,30 +35,43 @@ export interface SegmentOption<T> {
   `,
   styles: `
     .seg {
+      position: relative;
       display: flex;
-      gap: 6px;
+      gap: var(--space-1);
       overflow-x: auto;
       scrollbar-width: none;
-      padding-bottom: 2px;
+      padding: var(--space-1);
+      background: var(--color-surface-1);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-pill);
+      width: fit-content;
+      max-width: 100%;
+      scroll-snap-type: x proximity;
     }
     .seg::-webkit-scrollbar {
       display: none;
     }
     button {
       flex: none;
-      border: 1px solid var(--df-line);
+      scroll-snap-align: start;
+      min-height: 36px;
+      border: 0;
       background: transparent;
-      color: var(--df-muted);
-      border-radius: 999px;
-      padding: 8px 14px;
-      font: inherit;
-      font-size: 13px;
+      color: var(--color-text-muted);
+      border-radius: var(--radius-pill);
+      padding: 0 var(--space-4);
+      font: 500 0.875rem/1 var(--font-ui);
       cursor: pointer;
+      transition:
+        background var(--duration-base) var(--ease-out),
+        color var(--duration-base) var(--ease-out);
+    }
+    button:hover {
+      color: var(--color-text);
     }
     button.on {
-      background: var(--df-accent);
-      color: #04101f;
-      border-color: var(--df-accent);
+      background: var(--color-accent);
+      color: var(--color-on-accent);
       font-weight: 600;
     }
   `,
@@ -62,4 +80,20 @@ export class Segmented<T> {
   readonly options = input.required<SegmentOption<T>[]>();
   readonly value = model.required<T>();
   readonly ariaLabel = input('Options');
+  private readonly buttons = viewChildren<ElementRef<HTMLButtonElement>>('opt');
+
+  constructor() {
+    // Keep the chosen option in view when the row scrolls sideways.
+    afterRenderEffect(() => {
+      const i = this.options().findIndex((o) => o.value === this.value());
+      const el = this.buttons()[i]?.nativeElement;
+      const row = el?.parentElement;
+      if (el && row && row.scrollWidth > row.clientWidth) {
+        row.scrollTo({
+          left: el.offsetLeft - row.clientWidth / 2 + el.offsetWidth / 2,
+          behavior: 'smooth',
+        });
+      }
+    });
+  }
 }

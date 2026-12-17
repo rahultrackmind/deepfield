@@ -117,7 +117,7 @@ const JUMP_V0 = Math.sqrt(2 * G0 * 0.5);
       font-size: 13px;
     }
     .bar.on {
-      background: var(--df-panel-2);
+      background: var(--color-surface-2);
     }
     .n {
       overflow: hidden;
@@ -137,7 +137,7 @@ const JUMP_V0 = Math.sqrt(2 * G0 * 0.5);
     }
     .v {
       text-align: right;
-      color: var(--df-muted);
+      color: var(--color-text-muted);
       font-variant-numeric: tabular-nums;
     }
   `,

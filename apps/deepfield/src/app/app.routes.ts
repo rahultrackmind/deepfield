@@ -40,5 +40,10 @@ export const appRoutes: Route[] = [
       import('@deepfield/missions').then((m) => m.MissionsLab),
     title: 'Missions · Deepfield',
   },
+  {
+    path: 'design',
+    loadComponent: () => import('./design-system').then((m) => m.DesignSystem),
+    title: 'Design system · Deepfield',
+  },
   { path: '**', redirectTo: '' },
 ];

@@ -8,12 +8,13 @@
   z-index: 10;
   display: flex;
   align-items: center;
-  gap: 16px;
-  height: 52px;
-  padding: 0 16px;
-  background: rgba(5, 7, 13, 0.85);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--df-line);
+  gap: var(--space-4);
+  height: 56px;
+  padding: 0 var(--space-4) 0 max(var(--space-4), env(safe-area-inset-left));
+  background: var(--color-surface-glass);
+  backdrop-filter: blur(var(--blur-glass)) saturate(140%);
+  -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(140%);
+  border-bottom: 1px solid var(--color-border);
 }
 .top.slim {
   position: fixed;
@@ -23,65 +24,84 @@
 .brand {
   display: flex;
   align-items: center;
-  gap: 8px;
-  color: var(--df-text);
+  gap: var(--space-2);
+  color: var(--color-text);
   text-decoration: none;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font: 700 1.0625rem/1 var(--font-display);
+  letter-spacing: -0.01em;
+}
+.brand:hover {
+  color: var(--color-text);
 }
 .brand svg {
-  width: 22px;
-  height: 22px;
-  fill: none;
-  stroke: var(--df-accent);
-  stroke-width: 1.6;
+  width: 26px;
+  height: 26px;
 }
 .wide {
   display: none;
   margin-left: auto;
-  gap: 4px;
+  gap: var(--space-1);
 }
 .wide a {
-  color: var(--df-muted);
+  color: var(--color-text-muted);
   text-decoration: none;
-  padding: 8px 12px;
-  border-radius: 10px;
-  font-size: 14px;
+  padding: 0 var(--space-3);
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-pill);
+  font: 500 0.875rem/1 var(--font-ui);
+  transition:
+    background var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+.wide a:hover {
+  color: var(--color-text);
+  background: var(--color-surface-2);
 }
 .wide a.on {
-  color: var(--df-text);
-  background: var(--df-panel-2);
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+  font-weight: 600;
 }
 main.immersive {
   position: fixed;
-  inset: 52px 0 0 0;
+  inset: 56px 0 0 0;
 }
 .tabs {
   position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  left: var(--space-3);
+  right: var(--space-3);
+  bottom: calc(var(--space-3) + env(safe-area-inset-bottom));
   z-index: 10;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
-  background: rgba(8, 11, 20, 0.94);
-  backdrop-filter: blur(10px);
-  border-top: 1px solid var(--df-line);
+  padding: var(--space-1);
+  background: var(--color-surface-glass);
+  backdrop-filter: blur(var(--blur-glass)) saturate(140%);
+  -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(140%);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-2);
 }
 .tabs a {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 3px;
-  color: var(--df-muted);
+  min-height: 52px;
+  color: var(--color-text-subtle);
   text-decoration: none;
-  font-size: 11px;
-  padding: 4px 0;
-  border-radius: 10px;
+  font: 600 0.6875rem/1 var(--font-ui);
+  border-radius: var(--radius-lg);
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    background var(--duration-fast) var(--ease-out);
 }
 .tabs a.on {
-  color: var(--df-accent);
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
 }
 .tabs svg {
   width: 22px;

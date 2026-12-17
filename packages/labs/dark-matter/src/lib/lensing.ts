@@ -233,7 +233,7 @@ export class DmLensing {
     ctx.arc(w / 2, h / 2, s, 0, Math.PI * 2);
     ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = model === 'point' ? '#ffd27a' : 'rgba(178,140,255,.8)';
+    ctx.fillStyle = model === 'point' ? '#ffd27a' : 'rgba(167,139,250,.8)';
     ctx.beginPath();
     ctx.arc(w / 2, h / 2, model === 'point' ? 4 : 3, 0, Math.PI * 2);
     ctx.fill();

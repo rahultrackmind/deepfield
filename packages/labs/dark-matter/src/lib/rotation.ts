@@ -131,12 +131,12 @@ import {
       gap: 8px;
       align-items: center;
       font-size: 14px;
-      color: var(--df-muted);
+      color: var(--color-text-muted);
     }
     .check input {
       width: 18px;
       height: 18px;
-      accent-color: var(--df-accent);
+      accent-color: var(--color-accent);
     }
   `,
 })
@@ -206,25 +206,25 @@ export class DmRotation {
     }
     s.push({
       name: 'Total (model)',
-      color: '#9cc8ff',
+      color: '#7cc4ff',
       width: 3.5,
       points: pts((p) => p.total),
     });
     s.push({
       name: 'Visible matter only',
-      color: '#ffb46b',
+      color: '#ffb648',
       points: pts((p) => p.visible),
     });
     s.push({
       name: 'Dark matter halo',
-      color: '#b28cff',
+      color: '#a78bfa',
       dashed: true,
       points: pts((p) => p.halo),
     });
     if (this.model().bulge)
       s.push({
         name: 'Bulge',
-        color: '#ffd27a',
+        color: '#ff8fab',
         width: 1.2,
         points: pts((p) => p.bulge),
       });
@@ -237,14 +237,14 @@ export class DmRotation {
     if (this.model().gas)
       s.push({
         name: 'Gas',
-        color: '#7be0a6',
+        color: '#4ade9b',
         width: 1.2,
         points: pts((p) => p.gas),
       });
     if (this.mond())
       s.push({
         name: 'MOND (visible only)',
-        color: '#ff7a7a',
+        color: '#ff6b6b',
         dashed: true,
         points: pts((p) => p.mond),
       });

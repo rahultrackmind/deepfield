@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
+/** A labelled measured value. Values use the mono face so digits line up. */
 @Component({
   selector: 'df-stat',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -11,24 +12,25 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   styles: `
     :host {
       display: block;
-      padding: 10px 0;
-      border-top: 1px solid var(--df-line);
+      padding: var(--space-3) 0;
+      border-top: 1px solid var(--color-border);
       min-width: 0;
     }
     .label {
-      font-size: 12px;
-      color: var(--df-muted);
+      font: var(--text-caption);
+      color: var(--color-text-muted);
     }
     .value {
-      font-size: 17px;
-      font-weight: 600;
-      margin-top: 2px;
+      font: var(--text-value);
+      color: var(--color-text);
+      margin-top: var(--space-1);
       font-variant-numeric: tabular-nums;
       overflow-wrap: anywhere;
     }
     .hint {
-      font-size: 12px;
-      color: var(--df-muted);
+      font: var(--text-caption);
+      font-weight: 400;
+      color: var(--color-text-subtle);
       margin-top: 2px;
     }
   `,

@@ -2,32 +2,32 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#03050b">
+<meta name="theme-color" content="#060912">
 <title>Deepfield Explorer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Saira:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../design/fonts.css">
+<link rel="stylesheet" href="../design/tokens.css">
 <style>
 /* VOICE: a quiet navigation instrument; the universe is the picture, the HUD stays out of its way.
    IDEA: a ship's star atlas: tap anything, read its card, go there.
    PICTURE: full-screen WebGL: a cosmic web of galaxies, 60k-star galaxies, ray-traced black holes, landable real-scale worlds.
-   COLOUR and TYPE: deep space black-blue, starlight white, one ice-blue accent; Saira titles, Inter for data.
+   COLOUR and TYPE: the shared Deepfield tokens (../design/tokens.css, see DESIGN.md): Sora titles, Inter UI, JetBrains Mono for values.
    LAYOUT: top crumb bar, right tool rail, bottom info card (left card on wide screens). */
-:root{--bg:#03050b;--ink:#e9eef8;--mute:#8e98ae;--acc:#a9d6ff;--panel:rgba(8,12,22,.74);--line:rgba(255,255,255,.1)}
+:root{--bg:var(--color-bg);--ink:var(--color-text);--mute:var(--color-text-muted);--acc:var(--color-accent);--panel:var(--color-surface-glass);--line:var(--color-border)}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.45 var(--font-ui);overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
-button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.glass{background:var(--panel);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line)}
-.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;flex:none}
+button:focus-visible,input:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.glass{background:var(--panel);backdrop-filter:blur(var(--blur-glass)) saturate(140%);-webkit-backdrop-filter:blur(var(--blur-glass)) saturate(140%);border:1px solid var(--line);box-shadow:var(--shadow-1)}
+.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:var(--radius-md);flex:none;transition:color var(--duration-fast) var(--ease-out),background var(--duration-fast) var(--ease-out),transform var(--duration-fast) var(--ease-out)}.ib:hover{background:var(--color-surface-2)}.ib:active{transform:scale(.94)}
 .ib svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.ib[aria-pressed=true]{color:var(--acc);border-color:rgba(169,214,255,.45)}
+.ib[aria-pressed=true]{color:var(--acc);border-color:rgba(124,196,255,.45);background:var(--color-accent-soft)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head><body>
 
 <style>
-#loader{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#0d1530,#03050b 60%);transition:opacity .8s}
-#loader h1{font:600 40px/1.05 Saira,sans-serif;letter-spacing:.02em;margin:0 0 8px;text-align:center}
+#loader{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#10203a,var(--color-bg) 62%);transition:opacity .8s}
+#loader h1{font:var(--text-display);letter-spacing:-.01em;margin:0 0 8px;text-align:center}
 #loader p{margin:0;color:var(--mute);text-align:center}
 #loader.gone{opacity:0;pointer-events:none}
 </style>
@@ -37,8 +37,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 
 <style>
 #labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-.lb{position:absolute;left:0;top:0;font:500 12px/1 Inter,sans-serif;color:rgba(233,238,248,.88);white-space:nowrap;text-shadow:0 1px 3px #000;will-change:transform}
-.lb::before{content:"";position:absolute;left:-5px;top:-5px;width:10px;height:10px;border:1.5px solid rgba(169,214,255,.75);border-radius:50%}
+.lb{position:absolute;left:0;top:0;font:500 12px/1 var(--font-ui);color:rgba(233,238,248,.88);white-space:nowrap;text-shadow:0 1px 3px #000;will-change:transform}
+.lb::before{content:"";position:absolute;left:-5px;top:-5px;width:10px;height:10px;border:1.5px solid rgba(124,196,255,.75);border-radius:50%}
 .lb span{position:absolute;left:12px;top:-6px}
 .lb.sel{color:var(--acc)}.lb.sel::before{border-color:var(--acc);box-shadow:0 0 8px var(--acc)}
 .lb.star::before{border-color:rgba(255,226,170,.8)}
@@ -51,20 +51,20 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 
 <style>
 #top{position:fixed;top:10px;left:10px;right:10px;display:flex;gap:8px;align-items:center;z-index:5}
-#crumbs{flex:1;height:44px;border-radius:12px;display:flex;align-items:center;padding:0 14px;overflow-x:auto;white-space:nowrap;font:500 14px/1 Saira,sans-serif;letter-spacing:.02em;scrollbar-width:none}
+#crumbs{flex:1;height:44px;border-radius:var(--radius-md);display:flex;align-items:center;padding:0 14px;overflow-x:auto;white-space:nowrap;font:500 14px/1 var(--font-ui);scrollbar-width:none}
 #crumbs::-webkit-scrollbar{display:none}
 #crumbs i{font-style:normal;color:var(--mute);margin:0 8px}
 #crumbs b{font-weight:600}
 #back:disabled{opacity:.35}
 #tools{position:fixed;right:10px;top:62px;display:flex;flex-direction:column;gap:8px;z-index:5}
-#time{position:fixed;left:10px;top:62px;display:none;align-items:center;gap:2px;border-radius:12px;padding:0 2px;z-index:5}
+#time{position:fixed;left:10px;top:62px;display:none;align-items:center;gap:2px;border-radius:var(--radius-md);padding:0 2px;z-index:5}
 #time.on{display:flex}
 #time .ib{width:40px;border:0;background:none}
 #tl{text-align:center;padding:0 4px;min-width:104px}
-#tl b{display:block;font:600 13px/1.2 Saira,sans-serif;color:var(--acc)}
-#tl small{font-size:11px;color:var(--mute);white-space:nowrap}
+#tl b{display:block;font:500 13px/1.2 var(--font-mono);color:var(--acc)}
+#tl small{font:400 11px/1.3 var(--font-mono);color:var(--mute);white-space:nowrap}
 #hint{position:fixed;left:50%;bottom:calc(46vh + 10px);transform:translateX(-50%);padding:10px 16px;border-radius:999px;font-size:13px;color:var(--ink);white-space:nowrap;transition:opacity .6s;z-index:4;pointer-events:none}
-#hint.gone{opacity:0}
+#hint.gone{opacity:0}@media (pointer:coarse){#hint .kb{display:none}}
 @media(max-width:600px){#hint{white-space:normal;width:calc(100% - 40px);text-align:center;border-radius:14px}}
 </style>
 <div id="top">
@@ -85,12 +85,13 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
   <div id="tl"><b id="tRate">1 day / s</b><small id="tDate"></small></div>
   <button class="ib" id="tFast" aria-label="Faster"><svg viewBox="0 0 24 24"><path d="M13 6l6 6-6 6M5 6l6 6-6 6"/></svg></button>
   <button class="ib" id="tPause" aria-label="Pause"><svg viewBox="0 0 24 24" id="tPi"><path d="M9 5v14M15 5v14"/></svg></button>
+  <button class="ib" id="tNow" aria-label="Jump to now, real time" title="Now (N)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></button>
 </div>
 <style>
 #alt{position:fixed;left:10px;top:114px;display:none;align-items:center;gap:2px;border-radius:12px;padding:0 2px 0 12px;z-index:5}
 #alt.on{display:flex}
 #alt div{padding:5px 6px 5px 0;min-width:150px}
-#alt b{display:block;font:600 13px/1.25 Saira,sans-serif;color:var(--ink)}
+#alt b{display:block;font:500 13px/1.25 var(--font-mono);color:var(--ink)}
 #alt small{font-size:11px;color:var(--mute);white-space:nowrap}
 #alt .ib{width:40px;border:0;background:none}
 </style>
@@ -98,56 +99,58 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
   <button class="ib" id="tiltUp" aria-label="Look up"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
   <button class="ib" id="tiltDn" aria-label="Look down"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
 </div>
-<div class="glass" id="hint">Drag to look · Pinch to zoom · Tap a star · Pinch out to see the whole universe</div>
+<div class="glass" id="hint">Drag to look · Pinch or scroll to zoom · Tap a star<span class="kb"> · Press ? for keys</span></div>
 
 <style>
-#sheet{position:fixed;left:10px;right:10px;bottom:10px;max-width:440px;border-radius:18px;padding:6px 16px 14px;z-index:6;max-height:46vh;display:flex;flex-direction:column;overflow:hidden;transition:max-height .25s}
+#sheet{position:fixed;left:10px;right:10px;bottom:10px;max-width:440px;border-radius:var(--radius-xl);box-shadow:var(--shadow-2);padding:6px 16px 14px;z-index:6;max-height:46vh;display:flex;flex-direction:column;overflow:hidden;transition:max-height .25s}
 #sheet>*{flex:none}
 #sheet.phys{max-height:64vh}
 #scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;margin:0 -16px;padding:0 16px;-webkit-mask:linear-gradient(#000 calc(100% - 14px),transparent);mask:linear-gradient(#000 calc(100% - 14px),transparent)}
 #scroll::-webkit-scrollbar{width:4px}#scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:2px}
-@media(min-width:800px){#sheet{left:16px;bottom:16px;width:400px}}
+@media(min-width:800px){#sheet{left:16px;bottom:16px;width:400px;max-height:62vh}}
 #grab{display:block;width:100%;height:20px;position:relative}
 #grab::after{content:"";position:absolute;left:50%;top:7px;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:rgba(255,255,255,.25)}
-#st{font:600 26px/1.1 Saira,sans-serif;margin:0;letter-spacing:.01em}
+#st{font:var(--text-h1);font-size:28px;margin:0;letter-spacing:-.01em}
 #ss{color:var(--mute);font-size:13px;margin:2px 0 10px}
 #sg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin-bottom:12px}
 #sg div{border-top:1px solid var(--line);padding-top:6px}
-#sg span{display:block;font-size:11px;color:var(--mute)}
-#sg b{font-weight:500;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+#sg span{display:block;font:var(--text-caption);color:var(--mute)}
+#sg b{font:500 14px/1.35 var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 #sa{display:flex;flex-wrap:wrap;gap:8px;padding-top:10px;border-top:1px solid var(--line)}
-.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-weight:500;font-size:14px}
-.btn.pri{background:var(--acc);color:#06101e;border-color:transparent;font-weight:600}
+.btn{min-height:44px;padding:0 16px;border-radius:var(--radius-pill);border:1px solid var(--color-border-strong);background:var(--color-surface-2);font-weight:600;font-size:14px;transition:background var(--duration-fast) var(--ease-out),transform var(--duration-fast) var(--ease-out)}.btn:hover{background:var(--color-surface-3)}.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--acc);color:var(--color-on-accent);border-color:transparent;font-weight:600}.btn.pri:hover{background:var(--color-accent-hover)}
 #sheet.min #scroll,#sheet.min #ss,#sheet.min #tabs{display:none!important}#sheet.min #sa{border-top:0}
 #sheet.min{max-height:none}
 </style>
 <style>
-#tabs{display:flex;gap:4px;margin:0 0 10px;background:rgba(255,255,255,.05);border-radius:10px;padding:3px;width:max-content}
-#tabs button{min-height:34px;padding:0 14px;border-radius:8px;font-size:13px;font-weight:500;color:var(--mute)}
-#tabs button.on{background:rgba(169,214,255,.16);color:var(--ink)}
+#tabs{display:flex;gap:4px;margin:0 0 10px;background:var(--color-surface-1);border:1px solid var(--line);border-radius:var(--radius-pill);padding:3px;width:max-content}
+#tabs button{min-height:34px;padding:0 14px;border-radius:var(--radius-pill);font-size:13px;font-weight:500;color:var(--mute);transition:background var(--duration-base) var(--ease-out),color var(--duration-base) var(--ease-out)}
+#tabs button.on{background:var(--acc);color:var(--color-on-accent);font-weight:600}
 #sp{display:grid;gap:8px;padding-bottom:12px}
 #sg{padding-bottom:4px}
 #tabs{flex:none}
-.pc{border:1px solid var(--line);border-radius:12px;padding:9px 11px;background:rgba(255,255,255,.03)}
+.pc{border:1px solid var(--line);border-radius:var(--radius-md);padding:9px 11px;background:rgba(255,255,255,.03)}
 .pc b{display:block;font-size:12px;font-weight:600;color:var(--mute)}
 .pc .f{font:500 14px/1.35 'Cambria Math','STIX Two Math',Georgia,serif;color:var(--acc);margin:3px 0;overflow-wrap:anywhere}
-.pc .r{font-size:14px;font-weight:500}
+.pc .r{font:500 14px/1.35 var(--font-mono)}
 .pc small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
 #crumbs>*{flex:none}#crumbs button{font:inherit;color:var(--mute);min-height:36px}
 #crumbs button:hover{color:var(--ink)}
 .lb span.tap{pointer-events:auto;cursor:pointer;padding:6px 6px 6px 0;margin-top:-6px}
 .lb.moon{font-size:11px;color:rgba(233,238,248,.7)}.lb.moon::before{width:6px;height:6px;left:-3px;top:-3px}
 .lb.core::before,.lb.home::before{border-color:rgba(200,170,255,.85)}
-.lb.sat{font-size:11px;color:#ffe9c4}.lb.sat::before{width:6px;height:6px;left:-3px;top:-3px;border-color:#ffd98a}
+.lb.sat{font-size:11px;color:#ffe9c4}.lb.sat::before{width:6px;height:6px;left:-3px;top:-3px;border-color:var(--color-highlight)}
 .lb.real::before{border-color:rgba(255,226,170,.8)}.lb.home{color:#ffe2aa}
 #geolab{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-.gl{position:absolute;left:0;top:0;white-space:nowrap;font:500 11.5px/1 Inter,sans-serif;color:rgba(240,244,252,.92);text-shadow:0 1px 3px #000,0 0 6px rgba(0,0,0,.6);transform-origin:0 0;margin:-6px 0 0 -40px;width:80px;text-align:center;overflow:visible;display:flex;justify-content:center}
+.gl{position:absolute;left:0;top:0;white-space:nowrap;font:500 11.5px/1 var(--font-ui);color:rgba(240,244,252,.92);text-shadow:0 1px 3px #000,0 0 6px rgba(0,0,0,.6);transform-origin:0 0;margin:-6px 0 0 -40px;width:80px;text-align:center;overflow:visible;display:flex;justify-content:center}
 .gl.country{font-weight:600;font-size:12.5px;color:#fff3d6}
 .gl.city::before{content:"";width:5px;height:5px;border-radius:50%;background:#ffe1a6;margin:3px 5px 0 0;flex:none}
 .gl.range{font-style:italic;color:#d9e3c4}
 .gl.feat{color:#e9eef8;font-weight:600}
-.gl.site{color:#ffd98a}.gl.site::before{content:"";width:6px;height:6px;background:#ffd98a;transform:rotate(45deg);margin:2px 6px 0 0;flex:none}
+.gl.site{color:var(--color-highlight)}.gl.site::before{content:"";width:6px;height:6px;background:var(--color-highlight);transform:rotate(45deg);margin:2px 6px 0 0;flex:none}
 .gl.con{color:rgba(160,185,255,.85);font-size:11px}
+#sg .src{grid-column:1/-1;margin:4px 0 0;font:var(--text-caption);font-weight:400;color:var(--color-text-subtle);border:0;padding:0}#sg .src a{color:var(--acc)}
+#keys{position:fixed;right:64px;top:62px;z-index:8;display:none;padding:12px 14px;border-radius:var(--radius-lg);min-width:240px}#keys.on{display:grid;gap:6px}#keys b{font:var(--text-h3);margin-bottom:4px}#keys div{display:flex;gap:10px;align-items:center;font:var(--text-small);color:var(--mute)}#keys kbd{min-width:52px;text-align:center;font:500 12px/1 var(--font-mono);color:var(--ink);padding:5px 6px;border-radius:6px;background:var(--color-surface-2);border:1px solid var(--color-border-strong)}
 #credits{font-size:11.5px;color:var(--mute);margin:14px 4px 4px;line-height:1.45}
 #alt.bh .ib{display:none}#alt.bh div{min-width:200px}
 </style>
@@ -161,11 +164,11 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-of
 </section>
 
 <style>
-#search{position:fixed;top:62px;left:10px;right:62px;max-width:420px;border-radius:16px;padding:10px;display:none;z-index:7;max-height:60vh;overflow-y:auto}
+#search{position:fixed;top:62px;left:10px;right:62px;max-width:420px;border-radius:var(--radius-lg);padding:10px;display:none;z-index:7;max-height:60vh;overflow-y:auto}
 #search.on{display:block}
-#q{width:100%;height:44px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--ink);font:16px Inter,sans-serif;padding:0 12px}
+#q{width:100%;height:44px;border-radius:var(--radius-md);border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--ink);font:16px var(--font-ui);padding:0 12px}
 #res{margin-top:6px}
-#res h3{font:500 12px/1 Inter,sans-serif;color:var(--mute);margin:12px 4px 6px}
+#res h3{font:500 12px/1 var(--font-ui);color:var(--mute);margin:12px 4px 6px}
 .ri{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:6px 8px;border-radius:10px;text-align:left}
 .ri:hover,.ri:focus-visible{background:rgba(255,255,255,.06)}
 .ri small{color:var(--mute);white-space:nowrap}
@@ -252,8 +255,14 @@ const SOL=[
   moons:[{n:'Titania',t:7,R:788.4,Me:5.9e-4,a:435910,P:8.706,pal:[P(.06,.05,.4),P(.06,.05,.6)]},{n:'Miranda',t:4,R:235.8,Me:1.1e-5,a:129390,P:1.413,pal:[P(.6,.05,.55),P(.6,.05,.75),P(.6,.1,.4)]}]},
  {n:'Neptune',t:6,a:30.07,e:.0113,w:44.97,L0:304.88,R:24622,Me:17.15,P:60190,dayH:16.11,tilt:28.32,T:72,pal:[P(.62,.6,.5),P(.6,.55,.65),P(.64,.6,.35)],atm:'H₂–He–methane',
   moons:[{n:'Triton',t:4,R:1353.4,Me:.00359,a:354759,P:-5.877,pal:[P(.03,.2,.65),P(.02,.15,.85),P(.02,.35,.5)]}]},
- {n:'Pluto',t:4,a:39.48,e:.2488,w:224.1,L0:238.93,R:1188.3,Me:.0022,P:90560,dayH:-153.3,tilt:122.5,T:44,pal:[P(.08,.35,.55),P(.08,.2,.85),P(.05,.45,.35)],dwarf:1,atm:'Thin nitrogen',
+ {n:'Pluto',t:4,a:39.48,e:.2488,w:224.1,L0:238.93,R:1188.3,Me:.0022,P:90560,dayH:-153.3,tilt:122.5,T:48,pal:[P(.08,.35,.55),P(.08,.2,.85),P(.05,.45,.35)],dwarf:1,atm:'Thin nitrogen',
   moons:[{n:'Charon',t:7,R:606,Me:2.7e-4,a:19591,P:6.387,pal:[P(.05,.08,.4),P(.05,.08,.6)]}]}];
+// NASA Planetary Fact Sheet, nssdc.gsfc.nasa.gov/planetary/factsheet (checked 2026-12-17):
+// escape velocity km/s, known moons, surface pressure, ring system.
+const NASA={Mercury:[4.3,0,'≈0 (exosphere)',0],Venus:[10.4,0,'92 bar',0],Earth:[11.2,1,'1 bar',0],Moon:[2.4,null,'≈0 (exosphere)',0],Mars:[5.0,2,'0.01 bar',0],
+ Jupiter:[59.5,95,'No solid surface',1],Saturn:[35.5,274,'No solid surface',1],Uranus:[21.3,28,'No solid surface',1],Neptune:[23.5,16,'No solid surface',1],Pluto:[1.2,5,'0.00001 bar',0]};
+const NASA_SRC=['NASA Planetary Fact Sheet','https://nssdc.gsfc.nasa.gov/planetary/factsheet/'];
+const nasaRows=(n,shown)=>{const f=NASA[n];if(!f)return[];return[['Escape velocity',f[0]+' km/s'],['Surface pressure',f[2]]].concat(f[1]==null?[]:[['Known moons',f[1]+(shown&&f[1]>shown?' · '+shown+' largest shown':'')]],f[3]?[['Rings','Yes']]:[])};
 const EXO=(n,t,a,P,Re,Me,T)=>({n,t,a,e:.005,P,R:Re*6371,Me,dayH:P*24,tilt:0,T,exo:1,atm:'Unknown'});
 const PROX=[EXO('Proxima Centauri b',1,.0485,11.19,1.07,1.07,234)];
 const TRAP=[EXO('TRAPPIST-1b',1,.01154,1.511,1.116,1.374,400),EXO('TRAPPIST-1c',1,.0158,2.422,1.097,1.308,341),EXO('TRAPPIST-1d',2,.02227,4.05,.788,.388,288),
@@ -290,7 +299,7 @@ function realInfo(i){const q=REAL[i],base={i,name:q.n,cat:q.cat,c:CLS[q.k],seed:
 function placeReal(){REAL.forEach((q,i)=>{const p=SUNPOS.clone().addScaledVector(galDir(q.l,q.b),q.d/LY);pos.set([p.x,p.y,p.z],i*3);cls[i]=q.k;
  const k=q.kind==='BH'?[.6,.38,1]:q.kind==='NS'?[.7,.82,1]:tempRGB(q.T);col.set(k,i*3);siz[i]=q.giant?3.2:i===0?2.2:1.4})}
 // Earth's artificial satellites (circular orbits; altitudes in km)
-const ESATS=[{n:'International Space Station',h:420,i:51.6,o:0,ph:0},{n:'Hubble Space Telescope',h:540,i:28.5,o:1.9,ph:2},{n:'GPS satellite',h:20200,i:55,o:4,ph:1},
+const ESATS=[{n:'International Space Station',h:420,i:51.6,o:0,ph:0},{n:'Hubble Space Telescope',h:480,i:28.5,o:1.9,ph:2},{n:'GPS satellite',h:20200,i:55,o:4,ph:1},
  {n:'Geostationary satellite',h:35786,i:0,o:0,ph:3.5},{n:'James Webb Space Telescope · L2',l2:1}];
 
 
@@ -756,7 +765,7 @@ function enterPM(b){const C=wp(b.obj),Q=b.obj.getWorldQuaternion(new THREE.Quate
  if(rateI>2){rateI=2;setRate()}
  if(b.earth)makeSats();buildLabels();
  if(pendingLand===b){pendingLand=null;land()}else if(sel===b)selectBody(b)}
-function exitPM(){if(!pm.on)return;const b=pm.b;pm.on=false;skyDay=0;if(sys&&sys.sky){const l=sys.sky.getObjectByName('cons');if(l)l.material.opacity=.28}pm.tw=null;b.obj.visible=true;if(b.atmM)b.atmM.visible=true;if(b.ring)b.ring.visible=true;sys.lines.forEach(l=>l.visible=showOrbits);
+function exitPM(){if(!pm.on)return;const b=pm.b;pm.on=false;skyDay=0;if(sys&&sys.sky){const l=sys.sky.getObjectByName('cons');if(l)l.material.opacity=.09}pm.tw=null;b.obj.visible=true;if(b.atmM)b.atmM.visible=true;if(b.ring)b.ring.visible=true;sys.lines.forEach(l=>l.visible=showOrbits);
  if(pRing){pScene.remove(pRing);pRing.geometry.dispose();pRing.material.dispose();pRing=null}clearSats();
  const C=wp(b.obj),rel=camera.position.clone().sub(C),d=rel.length();ctl.target.copy(C);ctl.follow=b.obj;ctl.fb=b;ctl.dist=ctl.dDist=d;ctl.theta=ctl.dTheta=Math.atan2(rel.x,rel.z);ctl.phi=ctl.dPhi=Math.acos(clamp(rel.y/d,-1,1));
  ctl.min=b.vis*1.15;ctl.vT=ctl.vP=0;$('#alt').classList.remove('on');if(mode==='system')buildLabels();if(sel===b)selectBody(b)}
@@ -810,7 +819,7 @@ function updatePM(now,dt){const b=pm.b,R=pm.R;
  const Qi=Q.clone().invert();pm.L.copy(C).negate().normalize().applyQuaternion(Qi);
  // uniforms
  const hMax=Math.max(b.HS*1.3,1),t1=perp(pm.u),t2=new V3().crossVectors(pm.u,t1);
- PU.uU.value.copy(pm.u);PU.uT1.value.copy(t1);PU.uT2.value.copy(t2);PU.uAlt.value=altSL;PU.uCam.value.copy(pm.u).multiplyScalar(dc);PU.uL.value.copy(pm.L);skyDay=skyM.visible?sstep(-.1,.06,pm.u.dot(pm.L))*(1-sstep(.4,1.2,altSL/PU.uHA.value)):0;if(sys&&sys.sky){const l=sys.sky.getObjectByName('cons');if(l)l.material.opacity=.28*(1-skyDay*.97)}
+ PU.uU.value.copy(pm.u);PU.uT1.value.copy(t1);PU.uT2.value.copy(t2);PU.uAlt.value=altSL;PU.uCam.value.copy(pm.u).multiplyScalar(dc);PU.uL.value.copy(pm.L);skyDay=skyM.visible?sstep(-.1,.06,pm.u.dot(pm.L))*(1-sstep(.4,1.2,altSL/PU.uHA.value)):0;if(sys&&sys.sky){const l=sys.sky.getObjectByName('cons');if(l)l.material.opacity=.3*(1-skyDay*.97)}
  const cap=Math.min(1.9,Math.acos(clamp(R/dc,0,1))+Math.acos(R/(R+hMax))+.02),th0=Math.max(Math.min(pm.altG/R*.05,.002),1e-8);
  PU.uCap.value=cap;PU.uTh0.value=th0;PU.uQ.value=Math.pow(cap/th0,1/NR);PU.uCO.value=clamp(4+Math.log2(R/(altSL+5)),6,11);
  skyM.position.copy(pm.u).multiplyScalar(-dc);skyM.scale.setScalar(R+PU.uHA.value);
@@ -836,7 +845,7 @@ let showCons=true,skyDay=0;
 function makeRealSky(){const n=SKY.s.length,p=new Float32Array(n*3),c=new Float32Array(n*3),z=new Float32Array(n),Rr=2300;
  SKY.s.forEach((q,i)=>{p.set([q[0]*Rr,q[1]*Rr,q[2]*Rr],i*3);const t=tempRGB(ciT(q[4])),b=clamp(1.25-q[3]*.13,.3,1.5);c.set([t[0]*b,t[1]*b,t[2]*b],i*3);z[i]=clamp(17-2.6*q[3],3.4,24)});
  const g=new THREE.Group();g.add(points(p,c,z,pmat(2.6,9,false)));const lp=new Float32Array(SKY.l.length*6);SKY.l.forEach((q,i)=>lp.set(q.map(v=>v*2280),i*6));
- const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.BufferAttribute(lp,3));const ls=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0x6f8fff,transparent:true,opacity:.28,depthWrite:false}));
+ const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.BufferAttribute(lp,3));const ls=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0x6f8fff,transparent:true,opacity:.09,depthWrite:false}));
  ls.frustumCulled=false;ls.visible=showCons;ls.name='cons';g.add(ls);return g}
 function earthPlaces(){if(!GEOD)return null;const P=[];GEOD.countries.forEach(q=>P.push({n:q[0],d:llDir(q[1],q[2]),kind:'country',rank:q[3]}));
  GEOD.cities.forEach(q=>P.push({n:q[0],d:llDir(q[1],q[2]),kind:'city',rank:q[3],pop:q[4]}));GEOD.ranges.forEach(q=>P.push({n:q[0],d:llDir(q[1],q[2]),kind:'range',rank:2}));return P}
@@ -896,14 +905,14 @@ function physMoon(m){const p=m.parent,M=m.Me*K.Mea,Rm=m.Rkm*1e3,g=K.G*M/Rm/Rm,ve
   card('Tidal locking','day length = orbital period','One face always points at '+p.name+'.'),
   card('Roche limit of '+p.name,'d = R_p ∛(2ρ_p / ρ_m)',fmt(roche,4)+' km','Closer than this, tides would tear the moon apart. It orbits '+fmt(m.aKm/roche,2)+'× farther out.'),
   card('Mean density','ρ = 3M / (4πR³)',fmt(rho,4)+' kg/m³')]}
-function physHere(G){const Rs=2*K.G*G.smbh*K.Ms/K.c/K.c,rk=G.diam/4,v=2.2e5,Ty=TAU*rk*1000*K.ly/v/K.yr/1e6,Mr=v*v*(G.diam/2*1000*K.ly)/K.G/K.Ms;
- return[card('Flat rotation curve','v ≈ 220 km/s, almost the same at every radius','Outer stars orbit as fast as inner ones.','Visible stars cannot supply that much gravity; the extra mass is dark matter.'),
+function physHere(G){const Rs=2*K.G*G.smbh*K.Ms/K.c/K.c,rk=G.diam/4,v=2.29e5,Ty=TAU*rk*1000*K.ly/v/K.yr/1e6,Mr=v*v*(G.diam/2*1000*K.ly)/K.G/K.Ms;
+ return[card('Flat rotation curve','v ≈ 229 km/s near the Sun (Gaia; Eilers et al. 2019)','Outer stars orbit as fast as inner ones.','Visible stars cannot supply that much gravity; the extra mass is dark matter.'),
   card('Galactic year','T = 2πr / v',fmt(Ty,3)+' million years at '+fmt(rk,3)+' thousand ly from the core'),
   card('Mass from rotation','M ≈ v²r / G',sci(Mr)+' M☉','Most of it is dark matter.'),
   G.smbh?card((G.bhName||'Central black hole')+' · event horizon','Rs = 2GM / c²',dist(Rs),'Mass '+sci(G.smbh)+' M☉'+(G.bhName==='M87*'?' · the first black hole ever photographed (2019)':'')):card('Central black hole','—','None confirmed'),
   card('Light crossing time','t = D / c',fmt(G.diam*1000,3)+' years')]}
 function physGal(G){const d=G.p.length(),v=velOf(G),z=v/299792,lg=G.gi<30;const Rs=2*K.G*G.smbh*K.Ms/K.c/K.c;
- return[lg&&G.gi?card('Local Group · gravity beats expansion','v = H₀ d does not apply here',(v<0?'Approaching at ':'Receding at ')+fmt(Math.abs(v),3)+' km/s','Nearby galaxies are bound together by gravity.'+(G.gi===1?' Andromeda and the Milky Way should merge in about 4–5 billion years.':'')):card("Recession speed · Hubble's law",'v = H₀ d   (H₀ = 70 km/s/Mpc)',d?fmt(21.46*d,4)+' km/s'+(G.vr!=null?' predicted · '+fmt(v,4)+' km/s measured':''):'0 (this is your home galaxy)'),
+ return[lg&&G.gi?card('Local Group · gravity beats expansion','v = H₀ d does not apply here',(v<0?'Approaching at ':'Receding at ')+fmt(Math.abs(v),3)+' km/s','Nearby galaxies are bound together by gravity.'+(G.gi===1?' Andromeda and the Milky Way should merge in about 4–5 billion years.':'')):card("Recession speed · Hubble's law",'v = H₀ d   (H₀ = 70 km/s/Mpc; measurements give 67–73)',d?fmt(21.46*d,4)+' km/s'+(G.vr!=null?' predicted · '+fmt(v,4)+' km/s measured':''):'0 (this is your home galaxy)'),
   card(z<0?'Blueshift':'Redshift','z ≈ v / c',fmt(z,3),d?'Its light arrives '+fmt(Math.abs(z)*100,2)+'% '+(z<0?'bluer.':'redder.'):''),
   card('Light travel time','t ≈ d / c',fmt(d,4)+' million years','You see it as it was when the light left.'),
   G.smbh?card((G.bhName||'Central black hole')+' · event horizon','Rs = 2GM / c²',dist(Rs),'Mass '+sci(G.smbh)+' M☉'+(G.bhName==='M87*'?' · the first black hole ever photographed (2019)':'')):card('Central black hole','—','None confirmed'),
@@ -1024,8 +1033,8 @@ $('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dat
 function renderTab(){const has=!!PHYS;$('#tabs').style.display=has?'':'none';const ph=has&&tab==='p';
  [...$('#tabs').children].forEach(b=>b.classList.toggle('on',b.dataset.t===(ph?'p':'o')));sheetEl.classList.toggle('phys',ph);$('#scroll').scrollTop=0;$('#sg').style.display=ph?'none':'';$('#sp').style.display=ph?'':'none';
  if(ph)$('#sp').innerHTML=PHYS.map(c=>`<div class="pc"><b>${c.t}</b><div class="f">${c.f}</div><div class="r"${c.id?` id="${c.id}"`:''}>${c.r}</div>${c.n?`<small>${c.n}</small>`:''}</div>`).join('')}
-function sheet(title,sub,stats,acts,phys){$('#st').textContent=title;$('#ss').textContent=sub;PHYS=phys||null;
- $('#sg').innerHTML=stats.map(s=>`<div><span>${s[0]}</span><b>${s[1]}</b></div>`).join('');renderTab();
+function sheet(title,sub,stats,acts,phys,src){$('#st').textContent=title;$('#ss').textContent=sub;PHYS=phys||null;
+ $('#sg').innerHTML=stats.map(s=>`<div><span>${s[0]}</span><b>${s[1]}</b></div>`).join('')+(src?`<p class="src">Source: <a href="${src[1]}" target="_blank" rel="noopener">${src[0]} ↗</a></p>`:'');renderTab();
  const sa=$('#sa');sa.innerHTML='';acts.forEach(a=>{const b=document.createElement('button');b.className='btn'+(a[2]?' pri':'');b.textContent=a[0];b.onclick=a[1];sa.append(b)});crumbs();setOffset()}
 const ageS=a=>a==null||isNaN(a)?'Unknown':a<1?fmt(a*1000,2)+' Myr':fmt(a,2)+' Gyr';
 function starStats(s){const core=s.real?['From the Sun',s.real.d?fmt(s.real.d,3)+' ly':'You are here']:['From galactic core',fmt(starPos(s.i).length()*LY,3)+' ly'];
@@ -1035,30 +1044,31 @@ function starStats(s){const core=s.real?['From the Sun',s.real.d?fmt(s.real.d,3)
 let BM=[];try{BM=JSON.parse(localStorage.getItem('df-bm')||'[]').map(x=>typeof x==='number'?'0:'+x:x)}catch(e){}
 const saveBM=()=>{try{localStorage.setItem('df-bm',JSON.stringify(BM))}catch(e){}};
 function deselect(){sel=null;marker.visible=false;uMarker.visible=false;
- if(mode==='universe')return sheet('Local Universe','Procedurally generated region of the cosmic web',[['Region','~1.1 billion ly across'],['Galaxies mapped',GALS.length.toLocaleString('en-US')],['Galaxy clusters',NODES.length],['Hubble constant','70 km/s/Mpc'],['Age','13.8 billion years'],['You are in',GX.name]],
+ if(mode==='universe')return sheet('Local Universe','Procedurally generated region of the cosmic web',[['Region','~1.1 billion ly across'],['Galaxies mapped',GALS.length.toLocaleString('en-US')],['Galaxy clusters',NODES.length],['Hubble constant','≈70 km/s/Mpc (67–73 measured)'],['Age','13.8 billion years'],['You are in',GX.name]],
   [['Home galaxy',()=>{selectGalaxy(0);flyTo(()=>({t:GALS[0].p,d:12}),1800)},true],['Random galaxy',randomGalaxy]],physUni());
  const G=GX;sheet(G.name,(G.hub||HUB[G.type])+(G.real?(G.gi?' · '+G.cat:' · '+G.cat):' · procedurally generated'),[['Diameter','~'+fmt(G.diam*1000,3)+' ly'],['Stars rendered',N.toLocaleString('en-US')],['Estimated stars','~'+sci(nStars(G),2)],G.type==='spiral'||G.type==='barred'?['Spiral arms',G.arms]:['Shape',G.type==='elliptical'?'E'+Math.round((1-G.q)*10):G.type],['Central black hole',G.smbh?(G.bhName?G.bhName+' · ':'')+sci(G.smbh,2)+' M☉':'None confirmed'],['Distance from home',G.gi?fmt(G.p.length(),3)+' million ly':'Home']],
   (G.gi===0?[['Solar System',()=>enterSystem(0),true],['Random star',randomStar]]:[['Random star',randomStar,true]]).concat(G.smbh?[[G.bhName||'Central black hole',selectCore]]:[],[['Search',openSearch],['Universe map',exitGalaxy]]),physHere(G))}
 function selectGalaxy(gi){const G=GALS[gi];sel={kind:'gal',gi};uMarker.visible=true;uMarker.position.copy(G.p);
- sheet(G.name,(G.hub||HUB[G.type])+(G.cat&&gi?' · '+G.cat:'')+(gi===GX.gi?' · you are here':''),[['Diameter','~'+fmt(G.diam*1000,3)+' ly'],['Stars','~'+sci(nStars(G),2)],['Distance',gi?fmt(G.p.length(),4)+' million ly':'Home'],[velOf(G)<0?'Approaching at':'Moving away at',fmt(Math.abs(velOf(G)),3)+' km/s'+(G.vr!=null?' (measured)':'')],[velOf(G)<0?'Blueshift z':'Redshift z',fmt(velOf(G)/299792,3)],['Central black hole',G.smbh?(G.bhName?G.bhName+' · ':'')+sci(G.smbh,2)+' M☉':'None confirmed'],['Environment',gi===30?'Virgo Cluster':gi<5?'Local Group':G.cl?'Galaxy cluster':'Filament or field']],
+ sheet(G.name,(G.hub||HUB[G.type])+(G.cat&&gi?' · '+G.cat:'')+(G.real?'':' · procedurally generated')+(gi===GX.gi?' · you are here':''),[['Diameter','~'+fmt(G.diam*1000,3)+' ly'],['Stars','~'+sci(nStars(G),2)],['Distance',gi?fmt(G.p.length(),4)+' million ly':'Home'],[velOf(G)<0?'Approaching at':'Moving away at',fmt(Math.abs(velOf(G)),3)+' km/s'+(G.vr!=null?' (measured)':'')],[velOf(G)<0?'Blueshift z':'Redshift z',fmt(velOf(G)/299792,3)],['Central black hole',G.smbh?(G.bhName?G.bhName+' · ':'')+sci(G.smbh,2)+' M☉':'None confirmed'],['Environment',gi===30?'Virgo Cluster':gi<5?'Local Group':G.cl?'Galaxy cluster':'Filament or field']],
   [['Enter galaxy',()=>enterGalaxy(gi),true],['Fly here',()=>{ctl.follow=null;flyTo(()=>({t:G.p,d:Math.max(G.diam/1000*12,1.5)}),1800)}]],physGal(G))}
 function selectStar(i){sel={kind:'gstar',i};const s=starInfo(i);marker.visible=true;marker.position.copy(starPos(i));const key=GX.gi+':'+i,saved=BM.includes(key);
- const ph=physStar(s);if(s.kind!=='BH'){const rly=starPos(i).length()*LY;ph.push(card('Galactic year','T = 2πr / v   (v ≈ 220 km/s)',fmt(TAU*rly*K.ly/2.2e5/K.yr/1e6,3)+' million years','Time for this star to orbit the galaxy once.'))}
+ const ph=physStar(s);if(s.kind!=='BH'){const rly=starPos(i).length()*LY;ph.push(card('Galactic year','T = 2πr / v   (v ≈ 229 km/s)',fmt(TAU*rly*K.ly/2.29e5/K.yr/1e6,3)+' million years','Time for this star to orbit the galaxy once.'))}
  sheet(s.name,`${s.cat} · ${s.real||s.kind!=='star'?s.cl:s.c.k+'-type main-sequence star'}`,starStats(s),[[s.kind==='BH'?'Enter':i===0&&GX.gi===0?'Enter Solar System':'Enter system',()=>enterStar(i),true],['Fly here',()=>{ctl.follow=null;flyTo(()=>({t:starPos(i),d:8}),1800)}],[saved?'Saved':'Save',()=>{BM=saved?BM.filter(x=>x!==key):[...BM,key];saveBM();selectStar(i)}]],ph)}
 function selectCore(){const G=GX;if(!G.smbh)return;sel={kind:'core'};marker.visible=true;marker.position.set(0,0,0);const o={name:G.bhName||G.name+' core',M:G.smbh,disk:true,smbh:true};
  sheet(G.bhName||'Central black hole',G.name+' · supermassive black hole',[['Mass',sci(G.smbh,3)+' M☉'],['Event horizon radius',dist(2*K.G*G.smbh*K.Ms/K.c/K.c)],['Accretion disc','Yes'],['Location','Galactic centre']],
   [['Enter',()=>enterBH(o),true],['Fly here',()=>{ctl.follow=null;flyTo(()=>({t:V0,d:8}),1800)}]],physBH(o))}
 function selectBH(){const o=BHO;sel=o;sheet(o.smbh?GX.bhName||'Central black hole':o.name,o.smbh?GX.name+' · supermassive black hole':o.si.cl,[['Mass',sci(o.M,3)+' M☉'],['Event horizon radius',dist(2*K.G*o.M*K.Ms/K.c/K.c)],['Accretion disc',o.disk?'Yes':'No'],['Picture','Ray-traced light bending']],
   [['Dive closer',()=>flyTo(()=>({t:V0,d:3.2}),2600),true],['Orbit view',()=>{ctl.dPhi=1.42;flyTo(()=>({t:V0,d:26}),1800)}],['Leave',exitBH]],physBH(o))}
+function planetCount(){const d=sys.planets.filter(p=>p.dwarf).length,n=sys.planets.length-d;return ` · ${n} planet${n===1?'':'s'}`+(d?` and ${d} dwarf planet${d>1?'s':''}`:'')}
 function selectBody(b){sel=b;sys.lines.forEach((l,k)=>{l.material.opacity=b.kind==='planet'&&b.n===k?.6:.22});
- if(b.kind==='star'){const s=sys.si;sheet(s.name,s.real?s.cl+(s.np&&!/planet/.test(s.cl)?` · ${s.np} planets`:''):`${s.kind==='NS'?s.cl:s.c.k+'-type star'} · ${s.np} planet${s.np===1?'':'s'}`,starStats(s),[['Focus star',()=>approach(b),true],['Overview',overview],['Leave system',exitSystem]].concat(s.np?[['First planet ›',()=>selectBody(sys.planets[0])]]:[]),physStar(s));return}
+ if(b.kind==='star'){const s=sys.si;sheet(s.name,s.real?s.cl+(s.np&&!/planet/.test(s.cl)?planetCount():''):`${s.kind==='NS'?s.cl:s.c.k+'-type star'} · ${s.np} planet${s.np===1?'':'s'} · procedurally generated`,starStats(s),[['Focus star',()=>approach(b),true],['Overview',overview],['Leave system',exitSystem]].concat(s.np?[['First planet ›',()=>selectBody(sys.planets[0])]]:[]),physStar(s));return}
  const here=pm.on&&pm.b===b,gas=(b.t===5||b.t===6),landA=[here?(pm.landed?'Take off':gas?'Descend':'Land'):(gas?'Descend':'Land'),()=>here?(pm.landed?takeoff():land()):approach(b,true),true];
  if(b.kind==='moon'){const P=b.parent,ms=P.moons;
-  return sheet(b.name,`${b.real?'Moon':TYPES[b.t===7?1:b.t].replace(' world','')+' moon'} · ${b.real?'of':ord(b.j+1)+' moon of'} ${P.name}`,[['Radius',fmt(b.Rkm,3)+' km'],['Mass',fmt(b.Me,3)+' M⊕'],['Surface gravity',fmt(b.Me/(b.Re*b.Re),2)+' g'],['Orbit',fmt(b.aKm,4)+' km from '+P.name],['Orbital period',fmt(Math.abs(b.per),3)+' days'+(b.per<0?' (backwards)':'')],['Day','Tidally locked'],['Temperature',Math.round(b.surf)+' K'],['Atmosphere',b.atmTxt||'None']],
-   [landA].concat(here?[]:[['Approach',()=>approach(b)]],[[P.name,()=>selectBody(P)],['Next moon ›',()=>selectBody(ms[(b.j+1)%ms.length])]]),physMoon(b))}
+  return sheet(b.name,`${b.real?'Moon':TYPES[b.t===7?1:b.t].replace(' world','')+' moon'} · ${b.real?'of':ord(b.j+1)+' moon of'} ${P.name}`,[['Radius',fmt(b.Rkm,3)+' km'],['Mass',fmt(b.Me,3)+' M⊕'],['Surface gravity',fmt(b.Me/(b.Re*b.Re),2)+' g'],['Orbit',fmt(b.aKm,4)+' km from '+P.name],['Orbital period',fmt(Math.abs(b.per),3)+' days'+(b.per<0?' (backwards)':'')],['Day','Tidally locked'],['Temperature',Math.round(b.surf)+' K'],['Atmosphere',b.atmTxt||'None'],...(b.real&&NASA[b.name]?nasaRows(b.name):[])],
+   [landA].concat(here?[]:[['Approach',()=>approach(b)]],[[P.name,()=>selectBody(P)],['Next moon ›',()=>selectBody(ms[(b.j+1)%ms.length])]]),physMoon(b),b.real&&NASA[b.name]?NASA_SRC:null)}
  const p=b,yr=p.per>=730?fmt(p.per/365.25)+' years':fmt(p.per)+' days',locked=!p.real&&p.dayH>=p.per*24-1||p.exo,nxt=['Next ›',()=>selectBody(sys.planets[(p.n+1)%sys.planets.length])];
  const acts=[landA].concat(here?[]:[['Approach',()=>approach(p)]],p.moons.length?[['Moons ›',()=>selectBody(p.moons[0])]]:[],[['Overview',overview],nxt]);
- sheet(p.name,`${p.dwarf?'Dwarf planet':p.real&&!p.exo?TYPES[p.t].replace(' world',' planet').replace('Terran planet','Rocky planet with oceans').replace('Desert planet','Rocky planet'):TYPES[p.t]} · ${ord(p.n+1)} ${p.dwarf?'from':'planet of'} ${sys.si.name}`,[['Radius',fmt(p.Rkm,3)+' km ('+fmt(p.Re)+' R⊕)'],['Mass',fmt(p.Me)+' M⊕'],['Surface gravity',fmt(p.Me/(p.Re*p.Re),2)+' g'],['Orbit',fmt(p.a)+' AU · e '+fmt(p.ecc,2)],['Year',yr],['Day',locked?'Tidally locked':fmt(Math.abs(p.dayH))+' hours'+(p.dayH<0?' (spins backwards)':'')],['Temperature',`${Math.round(p.surf)} K (${Math.round(p.surf-273)} °C)`],['Atmosphere',p.atmTxt||ATMO[p.t]],...(p.real?[['Axial tilt',fmt(p.tiltD,3)+'°']]:[]),...(p.earth?[['Artificial satellites','Thousands · 5 shown up close']]:[]),...(p.exo?[['Surface','Imagined · not yet observed']]:[]),['Moons',p.nm||'None'],['Rings',p.rings?'Yes':'No'],['Zone',p.hz],['Highest terrain',p.HS?'~'+fmt(p.HS*1.1,2)+' km':'No solid surface']],acts,physPlanet(p))}
+ sheet(p.name,`${p.dwarf?'Dwarf planet':p.real&&!p.exo?TYPES[p.t].replace(' world',' planet').replace('Terran planet','Rocky planet with oceans').replace('Desert planet','Rocky planet'):TYPES[p.t]} · ${ord(p.n+1)} ${p.dwarf?'from':'planet of'} ${sys.si.name}`,[['Radius',fmt(p.Rkm,3)+' km ('+fmt(p.Re)+' R⊕)'],['Mass',fmt(p.Me)+' M⊕'],['Surface gravity',fmt(p.Me/(p.Re*p.Re),2)+' g'],['Orbit',fmt(p.a)+' AU · e '+fmt(p.ecc,2)],['Year',yr],['Day',locked?'Tidally locked':fmt(Math.abs(p.dayH))+' hours'+(p.dayH<0?' (spins backwards)':'')],['Temperature',`${Math.round(p.surf)} K (${Math.round(p.surf-273)} °C)`],['Atmosphere',p.atmTxt||ATMO[p.t]],...(p.real?[['Axial tilt',fmt(p.tiltD,3)+'°']]:[]),...(p.earth?[['Artificial satellites','Thousands · 5 shown up close']]:[]),...(p.exo?[['Surface','Imagined · not yet observed']]:[]),...(p.real&&!p.exo&&NASA[p.name]?nasaRows(p.name,p.moons.length):[['Moons',p.nm||'None'],['Rings',p.rings?'Yes':'No']]),['Zone',p.hz],['Highest terrain',p.HS?'~'+fmt(p.HS*1.1,2)+' km':'No solid surface']],acts,physPlanet(p),p.real&&!p.exo&&NASA[p.name]?NASA_SRC:null)}
 function crumbs(){const c=$('#crumbs'),parts=[['Universe',goUniverse]];
  if(mode==='universe'){if(sel&&sel.kind==='gal')parts.push([GALS[sel.gi].name,null])}
  else{parts.push([GX.name,goGalaxy]);if(mode==='galaxy'&&sel&&sel.kind==='gstar')parts.push([starName(sel.i),null]);if(mode==='galaxy'&&sel&&sel.kind==='core')parts.push([GX.bhName||'Central black hole',null]);
@@ -1080,7 +1090,7 @@ $('#bCons').onclick=e=>{showCons=!showCons;e.currentTarget.setAttribute('aria-pr
 $('#bFull').onclick=()=>{try{const d=document;(d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen()).catch(()=>{})}catch(e){}};
 $('#tiltUp').onclick=()=>{pm.uTilt+=.15};$('#tiltDn').onclick=()=>{pm.uTilt-=.15};
 function setRate(){$('#tRate').textContent=paused?'Paused':RATES[rateI][1];$('#tPi').innerHTML=paused?'<path d="M8 5l11 7-11 7z"/>':'<path d="M9 5v14M15 5v14"/>'}
-$('#tSlow').onclick=()=>{rateI=Math.max(0,rateI-1);paused=false;setRate()};$('#tFast').onclick=()=>{rateI=Math.min(RATES.length-1,rateI+1);paused=false;setRate()};$('#tPause').onclick=()=>{paused=!paused;setRate()};
+$('#tSlow').onclick=()=>{rateI=Math.max(0,rateI-1);paused=false;setRate()};$('#tFast').onclick=()=>{rateI=Math.min(RATES.length-1,rateI+1);paused=false;setRate()};$('#tNow').onclick=()=>{simDays=(Date.now()-t0)/864e5;rateI=0;paused=false;setRate()};$('#tPause').onclick=()=>{paused=!paused;setRate()};
 
 // ---------- search ----------
 const srch=$('#search'),q=$('#q'),res=$('#res');
@@ -1136,6 +1146,21 @@ function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
  updateLabels();updateGeo();requestAnimationFrame(frame)}
 buildLabels();deselect();setRate();requestAnimationFrame(frame);
 setTimeout(()=>$('#loader').classList.add('gone'),250);
+// Keyboard: SpaceEngine-style shortcuts. G = go (the card's main action), Space = pause time,
+// , . = slower / faster, N = now, / = search, C O L = constellations / orbits / labels, Esc = back, ? = help.
+{const help=document.createElement('div');help.id='keys';help.className='glass';help.setAttribute('role','dialog');help.setAttribute('aria-label','Keyboard shortcuts');
+ help.innerHTML='<b>Keyboard</b>'+[['G','Go to selected / main action'],['Space','Pause or resume time'],[', .','Slower / faster time'],['N','Jump to now'],['/','Search'],['C','Constellations'],['O','Orbits'],['L','Labels'],['Esc','Back'],['WASD QE','Move when landed']].map(k=>`<div><kbd>${k[0]}</kbd><span>${k[1]}</span></div>`).join('');
+ document.body.append(help);
+ const click=id=>{const b=$(id);if(b&&!b.disabled&&b.offsetParent!==null)b.click()};
+ addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.ctrlKey||e.metaKey||e.altKey)return;if(pm.on&&/^[wasdqe]$|^Arrow/.test(e.key))return;
+  const k=e.key.toLowerCase();let done=true;
+  if(k==='g'){const b=$('#sa .btn.pri');if(b)b.click()}
+  else if(k===' ')click('#tPause');else if(k===',')click('#tSlow');else if(k==='.')click('#tFast');else if(k==='n')click('#tNow');
+  else if(k==='/'){openSearch();setTimeout(()=>q.focus(),0)}
+  else if(k==='c')click('#bCons');else if(k==='o')click('#bOrbits');else if(k==='l')click('#bLabels');
+  else if(k==='escape'){if(help.classList.contains('on'))help.classList.remove('on');else if(srch.classList.contains('on'))closeSearch();else click('#back')}
+  else if(k==='?')help.classList.toggle('on');else done=false;
+  if(done)e.preventDefault()})}
 window.__df={terrMat,PU,buildSystem,starInfo,disposeSystem,enterSystem,enterStar,enterBH,enterGalaxy,exitGalaxy,selectStar,selectBody,selectCore,approach,land,takeoff,pm,get sys(){return sys},get mode(){return mode},ctl,setQuality,GALS,cls,N,setTab:t=>{tab=t;renderTab()}};
 }
 }

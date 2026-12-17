@@ -145,16 +145,16 @@ export function nextWindow(
       display: grid;
       gap: 4px;
       font-size: 12px;
-      color: var(--df-muted);
+      color: var(--color-text-muted);
     }
     .row label:last-child {
       grid-column: 1 / -1;
     }
     select,
     input {
-      background: var(--df-panel-2);
-      color: var(--df-text);
-      border: 1px solid var(--df-line);
+      background: var(--color-surface-2);
+      color: var(--color-text);
+      border: 1px solid var(--color-border);
       border-radius: 10px;
       padding: 9px 10px;
       font: inherit;

@@ -47,7 +47,7 @@ export class LunarView {
       Y = (y: number) => ey - y * s;
     ctx.fillStyle = '#02040a';
     ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = 'rgba(154,166,189,.2)';
+    ctx.strokeStyle = 'rgba(133,145,171,.2)';
     ctx.beginPath();
     ctx.arc(X(0), Y(0), D * s, -0.5, 0.5);
     ctx.stroke();
@@ -65,7 +65,7 @@ export class LunarView {
       const last = i === apogees.length - 1;
       ctx.strokeStyle = last
         ? 'rgba(255,180,107,.9)'
-        : `rgba(156,200,255,${0.25 + 0.15 * i})`;
+        : `rgba(124,196,255,${0.25 + 0.15 * i})`;
       ctx.setLineDash(last ? [5, 5] : []);
       ctx.beginPath();
       ctx.ellipse(
@@ -101,7 +101,7 @@ export class LunarView {
     ctx.fillStyle = 'rgba(233,238,248,.85)';
     ctx.fillText('Earth', X(0) + 8, Y(0) + 18);
     ctx.fillText('Moon (at arrival)', X(D) - 60, Y(0) + 22);
-    ctx.fillStyle = 'rgba(154,166,189,.9)';
+    ctx.fillStyle = 'rgba(133,145,171,.9)';
     ctx.fillText(
       this.phasing()
         ? 'Each loop: one burn at the low point raises the high point'

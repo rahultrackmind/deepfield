@@ -215,8 +215,8 @@ export class DmGalaxy {
     ctx.fill();
     if (this.halo()) {
       const hg = ctx.createRadialGradient(cx, cy, 0, cx, cy, 30 * s);
-      hg.addColorStop(0, 'rgba(178,140,255,.10)');
-      hg.addColorStop(1, 'rgba(178,140,255,0)');
+      hg.addColorStop(0, 'rgba(167,139,250,.10)');
+      hg.addColorStop(1, 'rgba(167,139,250,0)');
       ctx.fillStyle = hg;
       ctx.beginPath();
       ctx.arc(cx, cy, 30 * s, 0, Math.PI * 2);
@@ -228,13 +228,13 @@ export class DmGalaxy {
       ctx.fillRect(cx + this.x[i] * s, cy - this.y[i] * s, 1.6, 1.6);
     }
     // Sun's orbit marker
-    ctx.strokeStyle = 'rgba(156,200,255,.35)';
+    ctx.strokeStyle = 'rgba(124,196,255,.35)';
     ctx.setLineDash([4, 6]);
     ctx.beginPath();
     ctx.arc(cx, cy, 8.1 * s, 0, Math.PI * 2);
     ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = 'rgba(154,166,189,.9)';
+    ctx.fillStyle = 'rgba(133,145,171,.9)';
     ctx.font = '12px system-ui';
     ctx.fillText('dashed ring: the Sun’s distance, 8 kpc', 12, h - 12);
   }

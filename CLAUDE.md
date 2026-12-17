@@ -18,7 +18,7 @@ change a parameter and see what the physics does. Owner: Rahul (frontend enginee
 
 | Project     | Path                      | Tag          | What lives there                                                                                          |
 | ----------- | ------------------------- | ------------ | --------------------------------------------------------------------------------------------------------- |
-| deepfield   | apps/deepfield            | type:app     | Shell, routes, home page, global styles (`src/styles.scss` holds the design tokens)                       |
+| deepfield   | apps/deepfield            | type:app     | Shell, routes, home page, `/design` style guide, global styles (tokens in `public/design/tokens.css`)     |
 | physics     | packages/physics          | type:physics | Pure TypeScript formulas, SI units. No Angular, no DOM. Every function unit-tested                        |
 | data        | packages/data             | type:data    | Real datasets: bodies (NASA fact sheets, J2000 elements), missions (agency dates)                         |
 | ui          | packages/ui               | type:ui      | Slider, Stat, Segmented, LineChart (SVG), LabHeader, SourceNote, formatters, `animationLoop`, `fitCanvas` |
@@ -31,6 +31,10 @@ change a parameter and see what the physics does. Owner: Rahul (frontend enginee
 Module boundaries are enforced by ESLint: app → feature/ui/physics/data; feature → ui/physics/data;
 ui, physics and data depend only on themselves. Keep formulas out of components: add them to `physics`
 with a test, then call them from the lab.
+
+## Design system
+
+Read `DESIGN.md` before any UI work. Tokens live in `apps/deepfield/public/design/tokens.css` and are shared by the app and the explorer; the `/design` route renders them live. Never hard-code colours, fonts or sizes in components.
 
 ## Conventions
 

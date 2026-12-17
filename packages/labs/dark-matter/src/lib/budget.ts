@@ -100,12 +100,12 @@ interface Slice {
       margin: 8px auto 12px;
     }
     .big {
-      fill: var(--df-text);
+      fill: var(--color-text);
       font-size: 26px;
       font-weight: 700;
     }
     .small {
-      fill: var(--df-muted);
+      fill: var(--color-text-muted);
       font-size: 12px;
     }
     .legend {
@@ -129,10 +129,10 @@ interface Slice {
     }
     .list li {
       margin-bottom: 8px;
-      color: var(--df-muted);
+      color: var(--color-text-muted);
     }
     .list b {
-      color: var(--df-text);
+      color: var(--color-text);
     }
   `,
 })
@@ -147,13 +147,13 @@ export class DmBudget {
     {
       name: 'Dark matter',
       value: COSMIC_BUDGET.darkMatter,
-      color: '#b28cff',
+      color: '#a78bfa',
       note: 'has gravity, gives off no light',
     },
     {
       name: 'Ordinary matter',
       value: COSMIC_BUDGET.ordinaryMatter,
-      color: '#ffb46b',
+      color: '#ffb648',
       note: 'every star, planet and person',
     },
   ];

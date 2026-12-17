@@ -130,16 +130,16 @@ function niceStep(range: number, target: number): number {
       display: block;
     }
     .grid {
-      stroke: var(--df-line);
+      stroke: var(--color-border);
       stroke-width: 1;
     }
     .tick {
-      fill: var(--df-muted);
-      font-size: 13px;
+      fill: var(--color-text-subtle);
+      font: 400 12px var(--font-mono);
     }
     .axis {
-      fill: var(--df-muted);
-      font-size: 13px;
+      fill: var(--color-text-muted);
+      font: 500 13px var(--font-ui);
     }
     .legend {
       list-style: none;
@@ -149,7 +149,7 @@ function niceStep(range: number, target: number): number {
       flex-wrap: wrap;
       gap: 6px 14px;
       font-size: 12px;
-      color: var(--df-muted);
+      color: var(--color-text-muted);
     }
     .legend i {
       display: inline-block;
@@ -163,7 +163,7 @@ function niceStep(range: number, target: number): number {
       background-image: linear-gradient(
         90deg,
         transparent 50%,
-        var(--df-bg) 50%
+        var(--color-bg) 50%
       ) !important;
       background-size: 6px 3px;
     }

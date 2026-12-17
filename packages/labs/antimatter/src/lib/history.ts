@@ -13,8 +13,7 @@ import { SourceNote, fmt, fmtDuration } from '@deepfield/ui';
         <ol class="tl">
           @for (e of timeline; track e.year) {
             <li>
-              <b>{{ e.year }}</b
-              ><span>{{ e.text }}</span>
+              <b>{{ e.year }}</b><span>{{ e.text }}</span>
             </li>
           }
         </ol>
@@ -74,11 +73,11 @@ import { SourceNote, fmt, fmtDuration } from '@deepfield/ui';
       gap: 10px;
     }
     .tl b {
-      color: var(--df-accent);
+      color: var(--color-accent);
       font-variant-numeric: tabular-nums;
     }
     .tl span {
-      color: var(--df-muted);
+      color: var(--color-text-muted);
     }
     .nums {
       padding-left: 18px;
@@ -86,10 +85,10 @@ import { SourceNote, fmt, fmtDuration } from '@deepfield/ui';
     }
     .nums li {
       margin-bottom: 6px;
-      color: var(--df-muted);
+      color: var(--color-text-muted);
     }
     .nums b {
-      color: var(--df-text);
+      color: var(--color-text);
     }
   `,
 })

@@ -1,6 +1,8 @@
 /**
  * Solar System bodies and a few extreme objects.
- * Masses and radii: NASA planetary fact sheets (mean radius).
+ * Masses, radii, day lengths and mean temperatures: NASA Planetary Fact Sheet
+ * (https://nssdc.gsfc.nasa.gov/planetary/factsheet/, checked 2026-12-17); radii are
+ * mean radii from the individual NASA fact sheets.
  * Orbits: J2000 mean elements (Standish 1992 / JPL "approximate positions"),
  * a in AU, P in days, L0 = mean longitude at J2000.0 in degrees.
  */
@@ -234,7 +236,7 @@ export const SMALL_BODIES: CelestialBody[] = [
     mass: 1.303e22,
     radiusKm: 1188.3,
     color: '#d9c3a8',
-    tempC: -229,
+    tempC: -225,
     orbit: {
       aAU: 39.482,
       e: 0.2488,

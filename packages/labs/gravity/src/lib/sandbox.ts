@@ -176,12 +176,12 @@ export class GravitySandbox {
     return [
       {
         name: 'Probe speed',
-        color: '#ffb46b',
+        color: '#ffb648',
         points: h.map((p) => [p[0], p[1]]),
       },
       {
         name: 'Escape speed from the Sun at that distance',
-        color: '#9aa6bd',
+        color: '#8591ab',
         dashed: true,
         points: h.map((p) => [p[0], p[2]]),
       },
@@ -338,8 +338,8 @@ export class GravitySandbox {
     if (p.lengthUnit.name === 'AU') {
       const au = AU * s;
       const n = au > 160 ? 0.1 : au > 40 ? 1 : 5;
-      ctx.strokeStyle = 'rgba(154,166,189,.6)';
-      ctx.fillStyle = 'rgba(154,166,189,.8)';
+      ctx.strokeStyle = 'rgba(133,145,171,.6)';
+      ctx.fillStyle = 'rgba(133,145,171,.8)';
       ctx.font = '12px system-ui';
       ctx.beginPath();
       ctx.moveTo(12, h - 14);
@@ -391,13 +391,13 @@ export class GravitySandbox {
     }
     const d = this.drag();
     if (d) {
-      ctx.strokeStyle = '#ffb46b';
+      ctx.strokeStyle = '#ffb648';
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(d.x0, d.y0);
       ctx.lineTo(d.x1, d.y1);
       ctx.stroke();
-      ctx.fillStyle = '#ffb46b';
+      ctx.fillStyle = '#ffb648';
       ctx.fillText(
         `${fmt(Math.hypot(d.x1 - d.x0, d.y1 - d.y0) / 100, 2)}× circular speed`,
         d.x1 + 8,
@@ -436,7 +436,7 @@ export class GravitySandbox {
     const k = Math.hypot(d.x1 - d.x0, d.y1 - d.y0) / 100;
     const ang = Math.atan2(-(d.y1 - d.y0), d.x1 - d.x0);
     const n = this.sim.bodies.length;
-    const colors = ['#9cc8ff', '#7be0a6', '#ffb46b', '#e8a0ff', '#ff7a7a'];
+    const colors = ['#7cc4ff', '#4ade9b', '#ffb648', '#e8a0ff', '#ff6b6b'];
     this.sim.bodies.push({
       name: `Planet ${n}`,
       m: 6e24,
