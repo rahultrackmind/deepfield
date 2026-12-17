@@ -310,9 +310,11 @@ export class SpaceEngine {
     n.model = 'loading';
     this.pending++;
     this.emit(true);
-    this.gltf.load(
-      this.opts.assets + 'models/' + n.e.model.file,
-      (g) => {
+    // Hosts that cannot serve .glb (the claude.ai artifact) get the same model as a .gltf.json
+    // with embedded buffers, written by tools/artifact/embed-models.mjs.
+    const url = this.opts.assets + 'models/' + n.e.model.file;
+    const fallback = url.replace(/\.glb$/, '.gltf.json');
+    const onLoad = (g: { scene: THREE.Group }) => {
         const obj = g.scene;
         const box = new THREE.Box3().setFromObject(obj), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
         const k = n.e.model!.size / Math.max(size.x, size.y, size.z);
@@ -324,10 +326,9 @@ export class SpaceEngine {
         n.model = 'ready';
         this.loaded++;
         this.emit(true);
-      },
-      undefined,
-      () => { this.loaded++; this.emit(true); },
-    );
+    };
+    const fail = () => { this.loaded++; this.emit(true); };
+    this.gltf.load(url, onLoad, undefined, () => this.gltf.load(fallback, onLoad, undefined, fail));
   }
 
   // ------------------------------------------------------------------ public API

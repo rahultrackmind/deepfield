@@ -8,7 +8,7 @@
     "test": "nx run-many -t test",
     "lint": "nx run-many -t lint",
     "check": "nx run-many -t lint test build",
-    "build:artifact": "nx build deepfield --configuration=artifact",
+    "build:artifact": "nx build deepfield --configuration=artifact && node tools/artifact/embed-models.mjs",
     "build:pages": "nx build deepfield --configuration=pages"
   },
   "private": true,
