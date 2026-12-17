@@ -18,6 +18,8 @@ npm start            # http://localhost:4200
 npm run check        # lint + tests + production build
 ```
 
+To build the copy hosted as a claude.ai artifact, run `npm run build:artifact`: it uses hash URLs (`#/missions/apollo-11`) and a relative base, because the artifact host cannot serve `index.html` for every path.
+
 The production build is a static site in `dist/apps/deepfield/browser`. Any static host works (S3 + CloudFront, Amplify, Netlify); configure it to serve `index.html` for unknown paths so deep links like `/missions/apollo-11` work.
 
 ## Structure

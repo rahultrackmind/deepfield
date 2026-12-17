@@ -43,6 +43,28 @@
           "optimization": false,
           "extractLicenses": false,
           "sourceMap": true
+        },
+        "artifact": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "500kb",
+              "maximumError": "1mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "4kb",
+              "maximumError": "8kb"
+            }
+          ],
+          "outputHashing": "all",
+          "baseHref": "./",
+          "fileReplacements": [
+            {
+              "replace": "apps/deepfield/src/app/router-location.ts",
+              "with": "apps/deepfield/src/app/router-location.hash.ts"
+            }
+          ]
         }
       }
     },
